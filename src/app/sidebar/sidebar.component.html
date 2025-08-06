@@ -1,0 +1,54 @@
+<nav class="sidebar-nav">
+  <ul class="nav-menu">
+    
+
+    <ng-container *ngIf="hasAnyRole(['ADMIN', 'SUPER_ADMIN'])">
+      <li>
+      <a routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link" matTooltip="Dashboard" matTooltipPosition="right">
+        <i class='bx bx-grid-alt nav-icon'></i>
+        <span class="nav-text">Dashboard</span>
+      </a>
+    </li>
+      <li>
+        <a routerLink="/admin/users" routerLinkActive="active" class="nav-link" matTooltip="Users" matTooltipPosition="right">
+          <i class='bx bx-user nav-icon'></i>
+          <span class="nav-text">Users</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/credit-requests" routerLinkActive="active" class="nav-link" matTooltip="Credit Request List" matTooltipPosition="right">
+          <i class='bx bx-list-ul nav-icon'></i>
+          <span class="nav-text">Credit Request List</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/scoring-parameters" routerLinkActive="active" class="nav-link" matTooltip="Scoring Parameters" matTooltipPosition="right">
+          <i class='bx bx-slider-alt nav-icon'></i>
+          <span class="nav-text">Scoring</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/admin/interest-rate" routerLinkActive="active" class="nav-link" matTooltip="Interest Rate" matTooltipPosition="right">
+          <i class='bx bx-pie-chart-alt-2 nav-icon'></i>
+          <span class="nav-text">Intérêt</span>
+        </a>
+      </li>
+    </ng-container>
+
+    <ng-container *ngIf="hasRole('USER')">
+      <li>
+        <a routerLink="/client/credit-requests" routerLinkActive="active" class="nav-link" matTooltip="My Credit Requests" matTooltipPosition="right">
+          <i class='bx bx-credit-card nav-icon'></i>
+          <span class="nav-text">My Credit Requests</span>
+        </a>
+      </li>
+      <li>
+        <a routerLink="/client/ocr-upload" routerLinkActive="active" class="nav-link" matTooltip="OCR Upload" matTooltipPosition="right">
+          <i class='bx bx-upload nav-icon'></i>
+          <span class="nav-text">OCR Upload</span>
+        </a>
+      </li>
+    </ng-container>
+
+  </ul>
+</nav>

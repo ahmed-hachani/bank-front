@@ -1,0 +1,83 @@
+<div class="credit-request-detail-wrapper">
+  <button mat-flat-button color="primary" (click)="goBack()" class="back-button" matTooltip="Retour à la liste des demandes">
+    <mat-icon>arrow_back</mat-icon> Retour
+  </button>
+
+  <div class="container py-4" *ngIf="creditRequest">
+    <mat-card class="credit-request-card mat-elevation-z4">
+      <mat-card-header class="card-header">
+        <mat-card-title class="card-title">Détails de la Demande de Crédit <span class="request-id">#{{ creditRequest.id }}</span></mat-card-title>
+        <mat-card-subtitle class="card-subtitle">Informations complètes sur la demande</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content class="card-content">
+        <div class="details-grid">
+          <div class="grid-column">
+            <h3 class="column-title">Informations Personnelles</h3>
+            <mat-list dense>
+              <mat-list-item><strong>Nom Complet:</strong> {{ creditRequest.applicantName }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Date de Naissance:</strong> {{ creditRequest.birthDate  }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>CIN:</strong> {{ creditRequest.cin }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Adresse:</strong> {{ creditRequest.address }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Téléphone:</strong> {{ creditRequest.phone }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Email:</strong> {{ creditRequest.email }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Statut Marital:</strong> {{ creditRequest.maritalStatus }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Nombre d'Enfants:</strong> {{ creditRequest.numberOfChildren }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Personnes à Charge:</strong> {{ creditRequest.dependents }}</mat-list-item>
+            </mat-list>
+          </div>
+
+          <div class="grid-column">
+            <h3 class="column-title">Informations Professionnelles & Crédit</h3>
+            <mat-list dense>
+              <mat-list-item><strong>Profession:</strong> {{ creditRequest.profession }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Employeur:</strong> {{ creditRequest.employer }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Type de Contrat:</strong> {{ creditRequest.contractType }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Ancienneté:</strong> {{ creditRequest.seniority }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Salaire Mensuel:</strong> {{ creditRequest.salary | currency:'TND':'symbol':'1.2-2' }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Secteur d'Activité:</strong> {{ creditRequest.workSector }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Premier Crédit:</strong> {{ creditRequest.firstCredit ? 'Oui' : 'Non' }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Propriétaire:</strong> {{ creditRequest.ownsHouse ? 'Oui' : 'Non' }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Montant Demandé:</strong> {{ creditRequest.requestedAmount | currency:'TND':'symbol':'1.2-2' }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Durée Demandée:</strong> {{ creditRequest.requestedDuration }} mois</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item><strong>Motif du Crédit:</strong> {{ creditRequest.creditReason }}</mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item>
+                <strong>Score de Crédit:</strong>
+                <span [class]="'score-badge ' + getScoreClass(creditRequest.score)">{{ creditRequest.score }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item>
+                <strong>Statut Actuel:</strong>
+                <span [class]="'status-badge ' + (creditRequest.status | lowercase)">{{ creditRequest.status | titlecase }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+              <mat-list-item>
+                <strong>Décision Finale:</strong>
+                <span [class]="'decision-badge ' + (creditRequest.finalDecision | lowercase)">{{ creditRequest.finalDecision | titlecase }}</span>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

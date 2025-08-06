@@ -1,0 +1,127 @@
+<div class="login-wrap">
+  <div class="login-html">
+    <input id="tab-1" type="radio" name="tab" class="sign-in" checked>
+    <label for="tab-1" class="tab">Sign In</label>
+    <input id="tab-2" type="radio" name="tab" class="sign-up">
+    <label for="tab-2" class="tab">Sign Up</label>
+
+    <div class="login-form">
+      <!-- Sign In Form -->
+      <div class="sign-in-htm">
+        <form [formGroup]="signInForm" (ngSubmit)="onSignIn()">
+          <div class="group">
+            <label for="signin-username" class="label">Username</label>
+            <input id="signin-username" type="text" class="input" formControlName="username">
+            <small *ngIf="signInControls['username'].touched && signInControls['username'].invalid" class="error">
+              Username est requis.
+            </small>
+          </div>
+          <div class="group">
+            <label for="signin-password" class="label">Password</label>
+            <input id="signin-password" type="password" class="input" formControlName="password">
+            <small *ngIf="signInControls['password'].touched && signInControls['password'].invalid" class="error">
+              Mot de passe requis.
+            </small>
+          </div>
+          <div class="group">
+            <input id="check" type="checkbox" class="check" checked>
+            <label for="check"><span class="icon"></span> Keep me Signed in</label>
+          </div>
+          <div class="group">
+            <input type="submit"
+                   class="button"
+                   value="Sign In"
+                   [disabled]="signInForm.invalid || isLoading">
+          </div>
+        </form>
+
+        <div *ngIf="errorMessage" class="foot-lnk" style="color: red;">{{ errorMessage }}</div>
+        <div class="hr"></div>
+        <div class="foot-lnk">
+          <a href="#forgot">Forgot Password?</a>
+        </div>
+      </div>
+
+      <!-- Sign Up Form -->
+<div class="sign-up-htm">
+  <form [formGroup]="signUpForm" (ngSubmit)="onSignUp()">
+
+    <div class="form-columns">
+      <div class="form-column">
+        <!-- Left Column -->
+        <div class="group">
+          <label class="label">Username</label>
+          <input type="text" class="input" formControlName="username">
+        </div>
+        <div class="group">
+          <label class="label">Password</label>
+          <input type="password" class="input" formControlName="password">
+        </div>
+        <div class="group">
+          <label class="label">Email</label>
+          <input type="text" class="input" formControlName="email">
+        </div>
+        <div class="group">
+          <label class="label">First Name</label>
+          <input type="text" class="input" formControlName="firstname">
+        </div>
+        <div class="group">
+          <label class="label">CIN</label>
+          <input type="text" class="input" formControlName="cin">
+        </div>
+        <div class="group">
+          <label class="label">Place of Birth</label>
+          <input type="text" class="input" formControlName="placeOfBirth">
+        </div>
+      </div>
+
+      <div class="form-column">
+        <!-- Right Column -->
+        <div class="group">
+          <label class="label">Confirm Password</label>
+          <input type="password" class="input" formControlName="confirmPassword">
+        </div>
+        <div class="group">
+          <label class="label">Last Name</label>
+          <input type="text" class="input" formControlName="lastname">
+        </div>
+        <div class="group">
+          <label class="label">Date of Birth</label>
+          <input type="date" class="input" formControlName="dateOfBirth">
+        </div>
+        <div class="group">
+          <label class="label">Nationality</label>
+          <input type="text" class="input" formControlName="nationality">
+        </div>
+        <div class="group">
+          <label class="label">Gender</label>
+          <select class="input" formControlName="gender">
+            <option value="">-- Select Gender --</option>
+            <option value="M">Male</option>
+            <option value="F">Female</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit button -->
+    <div class="group">
+      <input type="submit"
+             class="button"
+             value="Sign Up"
+             [disabled]="signUpForm.invalid || isLoading">
+    </div>
+  </form>
+
+  <div *ngIf="successMessage" class="foot-lnk" style="color: #0f0;">{{ successMessage }}</div>
+  <div *ngIf="errorMessage && !successMessage" class="foot-lnk" style="color: red;">{{ errorMessage }}</div>
+
+  <div class="hr"></div>
+  <div class="foot-lnk">
+    <label for="tab-1">Already Member?</label>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>

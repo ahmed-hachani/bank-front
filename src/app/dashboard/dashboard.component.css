@@ -1,0 +1,70 @@
+/* dashboard.component.css */
+
+:host {
+  display: block;
+  padding: 20px;
+  background-color: #f0f2f5;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #333;
+}
+
+.charts-container {
+  display: flex; /* Use flexbox for main container */
+  flex-direction: column; /* Stack rows vertically */
+  gap: 25px; /* Spacing between rows */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.chart-row {
+  display: flex; /* Flexbox for items within a row */
+  gap: 25px; /* Spacing between charts in the same row */
+  width: 100%; /* Ensure row takes full width */
+}
+
+.chart-row.two-columns {
+  flex-wrap: wrap; /* Allow charts to wrap to next line on smaller screens */
+}
+
+.chart-block {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 1; /* Allow chart blocks to grow and shrink */
+  min-width: 300px; /* Ensure minimum width for responsiveness */
+}
+
+.chart-block.full-width {
+  width: 100%; /* Make the bar chart take full width of its row */
+}
+
+.chart-block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.chart-block h3 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.chart-block canvas {
+  width: 100% !important;
+  max-height: 350px;
+}
+
+/* Optional: Add some global styling for better typography */
+body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

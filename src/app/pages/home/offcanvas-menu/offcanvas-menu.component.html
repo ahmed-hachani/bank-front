@@ -1,0 +1,42 @@
+<!-- Offcanvas Menu Begin -->
+<div class="offcanvas-menu-overlay"></div>
+<div class="offcanvas-menu-wrapper">
+    <div class="offcanvas__search">
+        <i class="fa fa-search search-switch"></i>
+    </div>
+    <div class="offcanvas__logo">
+        <a routerLink="/home"><img src="/assets/img/logo.png" alt=""></a>
+    </div>
+    <nav class="offcanvas__menu mobile-menu">
+        <ul>
+            <li class="active"><a routerLink="/home" routerLinkActive="active">Home</a></li>
+            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+            <li><a href="javascript:void(0)">Pages</a>
+                <ul class="dropdown">
+                    <li><a routerLink="/services/features">Features</a></li>
+                    <li><a routerLink="/services/details">Services Details</a></li>
+                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                </ul>
+            </li>
+            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+        </ul>
+    </nav>
+    <div id="mobile-menu-wrap"></div>
+    <ul class="offcanvas__widget">
+        <li><i class="fa fa-map-marker"></i> 📍 Siège : Cité Ibn Sina, Tunis, Tunisie</li>
+        <li><i class="fa fa-phone"></i> 58751130</li>
+        <li><i class="fa fa-envelope"></i> Info&#64; chouikhaoussema9.gmail.com</li>
+    </ul>
+    <div class="offcanvas__language">
+        <img [src]="'/assets/img/flag.png'" alt="flag"/>
+        <span>English</span>
+        <i class="fa fa-angle-down"></i>
+        <ul>
+            <li><a href="#">francais</a></li>
+            <li><a href="#">anglais</a></li>
+        </ul>
+    </div>
+</div>
+<!-- Offcanvas Menu End -->

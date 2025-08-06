@@ -1,0 +1,5 @@
+export enum Status {
+  ACCEPTED = 'ACCEPTED',
+  MANUAL_REVIEW = 'MANUAL_REVIEW',
+  DECLINED = 'DECLINED'
+}

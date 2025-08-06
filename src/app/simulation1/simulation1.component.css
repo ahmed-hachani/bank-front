@@ -1,0 +1,154 @@
+.credit-simulator-container {
+  display: flex;
+  min-height: 100vh;
+  background-image: url('/assets/sbank.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  backdrop-filter: brightness(0.9);
+  color: #333;
+  padding: 2rem;
+}
+.logo {
+  height: 30px;
+  margin: 1px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+}
+
+
+/* Colonnes */
+.fixed-image-column {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 2rem;
+}
+
+.form-column {
+  width: 70%;
+  padding-left: 2rem;
+}
+
+.benefits-section {
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.benefits-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: #007bff;
+}
+
+.benefit-item {
+  transition: transform 0.2s, background-color 0.3s;
+  background: #f8f9fa;
+  border-left: 4px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.benefit-item:hover {
+  background-color: #e9ecef;
+  transform: scale(1.02);
+  border-color: #007bff;
+}
+
+.benefit-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 4px;
+  background-color: #007bff;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.benefit-item:hover::before {
+  opacity: 1;
+}
+
+/* Cartes de type de crédit */
+.credit-type-cards .credit-type-card {
+  border-color: #ced4da;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  border-left: 4px solid transparent;
+}
+
+.credit-type-cards .credit-type-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.credit-type-cards .credit-type-card.active {
+  border-color: #007bff;
+  background-color: #f1f7ff;
+}
+
+.credit-type-cards .credit-type-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 100%;
+  background-color: #007bff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.credit-type-cards .credit-type-card:hover::before,
+.credit-type-cards .credit-type-card.active::before {
+  opacity: 1;
+}
+
+.card-icon i {
+  transition: color 0.3s ease;
+}
+
+.credit-type-cards .credit-type-card:hover .card-icon i {
+  color: #0056b3;
+}
+
+/* Formulaire */
+.credit-form {
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.form-main-title {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #007bff;
+  margin-bottom: 0.5rem;
+}
+
+.payment-result {
+  border-left-color: #28a745 !important;
+  background-color: #f1f9f1;
+}
+
+/* Upload zone */
+.file-upload-area {
+  border-color: #007bff;
+  color: #007bff;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.file-upload-area:hover {
+  background-color: #e9f0ff;
+}

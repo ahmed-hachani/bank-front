@@ -1,0 +1,133 @@
+<div class="ocr-upload-root py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-7 col-md-9">
+        <div class="card shadow-sm border-0">
+          <div class="card-header custom-header text-white text-center py-4">
+            <h2 class="mb-0">OCR Document Upload</h2>
+            <p class="mb-0 small">
+              Envoyez votre document Word pour analyse automatique
+            </p>
+          </div>
+          <div class="card-body p-4">
+            <form (ngSubmit)="onSubmit()" #ocrForm="ngForm" autocomplete="off">
+              <!-- Word Template Info -->
+              <div
+                class="mb-4 d-flex align-items-center justify-content-between"
+              >
+                <label class="form-label fw-semibold mb-0"
+                  >Modèle Word prédéfini</label
+                >
+                <a
+                  href="/assets/templates/Formulaire_Credit_Client_OCR.docx"
+                  download
+                  class="btn btn-outline-secondary btn-sm ms-2"
+                >
+                  Télécharger le modèle
+                </a>
+              </div>
+
+              <!-- OCR Document Upload -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold"
+                  >Votre document Word rempli
+                  <span class="text-danger">*</span></label
+                >
+                <div
+                  class="file-upload-area border-2 border-dashed rounded p-5 text-center cursor-pointer"
+                  (click)="docInput.click()"
+                  role="button"
+                  tabindex="0"
+                  aria-controls="docUpload"
+                >
+                  <input
+                    #docInput
+                    id="docUpload"
+                    type="file"
+                    class="d-none"
+                    (change)="onDocFileChange($event)"
+                    accept=".doc,.docx"
+                    required
+                  />
+                  <div class="upload-icon text-primary mb-3">
+                    <i class="far fa-file-word fa-3x" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="mb-1">
+                    {{
+                      docFile?.name ||
+                        "Glissez-déposez votre document Word ou cliquez ici"
+                    }}
+                  </h4>
+                  <p class="text-muted small">Formats acceptés: DOC, DOCX</p>
+                </div>
+              </div>
+
+              <!-- CIN Image Upload -->
+              <div class="form-field-group mb-4">
+                <label for="identityDocUpload" class="form-label fw-semibold"
+                  >Pièce d'identité <span class="text-danger">*</span></label
+                >
+                <div
+                  class="file-upload-area border-2 border-dashed rounded p-5 text-center cursor-pointer"
+                  (click)="cinInput.click()"
+                  role="button"
+                  tabindex="0"
+                  aria-controls="identityDocUpload"
+                >
+                  <input
+                    #cinInput
+                    id="identityDocUpload"
+                    type="file"
+                    class="d-none"
+                    (change)="onCinFileChange($event)"
+                    accept=".pdf,.jpg,.jpeg,.png"
+                  />
+                  <div class="upload-icon text-primary mb-3">
+                    <i class="far fa-file-alt fa-3x" aria-hidden="true"></i>
+                  </div>
+                  <h4 class="mb-1">
+                    {{
+                      cinFile?.name || "Glissez-déposez votre pièce d'identité"
+                    }}
+                  </h4>
+                  <p class="text-muted small">
+                    Formats acceptés: PDF, JPG, PNG
+                  </p>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <button
+                type="submit"
+                class="btn custom-btn w-100 py-2"
+                [disabled]="!docFile || !cinFile || uploading"
+              >
+                <span *ngIf="!uploading">Envoyer</span>
+                <span *ngIf="uploading"
+                  ><i class="fa fa-spinner fa-spin"></i> Uploading...</span
+                >
+              </button>
+            </form>
+
+            <!-- Success & Error Messages -->
+            <div *ngIf="result" class="alert alert-success mt-4">
+              <h6 class="fw-bold mb-2">Résultat OCR :</h6>
+              <pre class="bg-light rounded p-3">{{ result | json }}</pre>
+            </div>
+            <div *ngIf="error" class="alert alert-danger mt-4">
+              {{ error }}
+            </div>
+
+            <div *ngIf="result" class="alert alert-success mt-4">
+              <h6 class="fw-bold mb-2">Résultat OCR :</h6>
+              <pre class="bg-light rounded p-3">{{ result | json }}</pre>
+            </div>
+            <div *ngIf="error" class="alert alert-danger mt-4">
+              {{ error }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

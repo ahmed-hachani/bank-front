@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Loanday Template">
+    <meta name="keywords" content="Loanday, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Loanday | Template</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="css/nice-select.css" type="text/css">
+    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="css/jquery-ui.min.css" type="text/css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+   <!-- Offcanvas Menu Begin -->
+    <div class="offcanvas-menu-overlay"></div>
+    <div class="offcanvas-menu-wrapper">
+        <div class="offcanvas__search">
+            <i class="fa fa-search search-switch"></i>
+        </div>
+        <div class="offcanvas__logo">
+        <a routerLink="/home"><img src="assets/img/logo.png" alt=""></a>
+    </div>
+    
+    <nav class="offcanvas__menu mobile-menu">
+        <ul>
+            <li class="active"><a routerLink="/home" routerLinkActive="active">Home</a></li>
+            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+            <li><a href="javascript:void(0)">Pages</a>
+                <ul class="dropdown">
+                    <li><a routerLink="/services/features">Features</a></li>
+                    <li><a routerLink="/services/details">Services Details</a></li>
+                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                </ul>
+            </li>
+            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+        </ul>
+    </nav>
+        <div id="mobile-menu-wrap"></div>
+        <ul class="offcanvas__widget">
+            <li><i class="fa fa-map-marker"></i> 📍 Siège : Cité Ibn Sina, Tunis, Tunisie</li>
+            <li><i class="fa fa-phone"></i> 58751130</li>
+            <li><i class="fa fa-envelope"></i> Info&#64; chouikhaoussema9.gmail.com</li>
+        </ul>
+        <div class="offcanvas__language">
+            <img [src]="'assets/img/flag.png'" alt="flag"/>
+            <span>English</span>
+            <i class="fa fa-angle-down"></i>
+            <ul>
+                <li><a href="#">francais</a></li>
+                <li><a href="#">anglais</a></li>
+            </ul>
+        </div>
+        
+    </div>
+    <!-- Offcanvas Menu End -->
+
+    <!-- Header Section Begin -->
+    <header class="header">
+        
+        <div class="header__top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9">
+                <ul class="header__top__widget">
+                    <li><i class="fa fa-map-marker"></i>📍 Siège : Cité Ibn Sina, Tunis, Tunisie </li>
+                    <li><i class="fa fa-phone"></i> (+216 58751310) </li>
+                    <li><i class="fa fa-envelope"></i> Info&#64;chouikhaoussema9.gmail.com</li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <div class="header__top__right">
+                    <div class="header__top__language">
+                        <img src="assets/img/flag.png" alt="">
+                        <span>Francais</span>
+                        <i class="fa fa-angle-down"></i>
+                        <ul>
+                            <li><a href="#">English</a></li>
+                            <li><a href="#">Bangla</a></li>
+                        </ul>
+                    </div>
+                    <div class="header__auth">
+                                               <a routerLink="/login" class="sign-in-btn">Sign In</a>
+
+                                                <a routerLink="/login" class="sign-up-btn">  Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <div class="container">
+            
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="header__logo">
+                        <a href="./home.component.html"><img src="assets/img/logo.png" alt=""></a>
+
+                    </div>
+                    
+                </div>
+                <div class="col-lg-9">
+                    <div class="header__nav">
+                        <nav class="header__menu">
+                        <ul>
+                            <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+                            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+                            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+                            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+                            <li><a href="javascript:void(0)">Pages</a>
+                                <ul class="dropdown">
+                                    <li><a routerLink="/services/features">Features</a></li>
+                                    <li><a routerLink="/services/details">Services Details</a></li>
+                                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                                </ul>
+                            </li>
+                            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+                        </ul>
+                    </nav>
+                    
+                        <div class="header__search">
+                            <i class="fa fa-search search-switch"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas__open">
+                <span class="fa fa-bars"></span>
+            </div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- Breadcrumb Section Begin -->
+    <div class="breadcrumb-option set-bg" data-setbg="assets/img/breadcrumb/breadcrumb-bg.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="breadcrumb__text">
+                        <h2>Nos Services de Crédit
+                        </h2>
+                        <div class="breadcrumb__links">
+                            <a href="./index.html">Home</a>
+                            <a href="./index.html">Features</a>
+                            <span>Services</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Services Section Begin -->
+    <section class="services spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="services__item">
+                        <div class="services__item__img">
+                            <img src="assets/img/services/services-1.jpg" alt="">
+                        </div>
+                        <div class="services__item__text">
+                            <h4><span>01.</span> credit comeercial</h4>
+                            <p>Financement rapide pour booster votre entreprise.</p>
+                            <a href="#">voir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="services__item">
+                        <div class="services__item__img">
+                            <img src="assets/img/services/services-2.jpg" alt="">
+                        </div>
+                        <div class="services__item__text">
+                            <h4><span>02.</span> credit pour voiture</h4>
+                            <p>Achetez la voiture de vos rêves avec un prêt adapté.</p>
+                            <a href="#">voir plus </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="services__item">
+                        <div class="services__item__img">
+                            <img src="assets/img/services/services-3.jpg" alt="">
+                        </div>
+                        <div class="services__item__text">
+                            <h4><span>03.</span> Crédit Immobilier</h4>
+                            <p>Devenez propriétaire avec des conditions avantageuses</p>
+                            <a href="#">voir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="services__item">
+                        <div class="services__item__img">
+                            <img src="assets\img\services\services-4.jpg" alt="">
+                        </div>
+                        <div class="services__item__text">
+                            <h4><span>04.</span> Carte de Crédit & Débit</h4>
+                            <p> Gérez vos paiements en toute simplicité</p>
+                            <a href="#">voir plus</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="services__item">
+                        <div class="services__item__img">
+                            <img src="assets/img/services/services-5.jpg" alt="">
+                        </div>
+                        <div class="services__item__text">
+                            <h4><span>05.</span> credit d'etude</h4>
+                            <p>Financez vos études sereinement</p>
+                            <a href="#">voir plus </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="services__item">
+                        <div class="services__item__img">
+                            <img src="assets/img/services/services-1.jpg" alt="">
+                        </div>
+                        <div class="services__item__text">
+                            <h4><span>06.</span> credit sante </h4>
+                            <p> Couvrez vos dépenses médicales sans stress</p>
+                            <a href="#">voir plus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services End -->
+
+    <!-- Contact Begin -->
+    <div class="contact-widget set-bg" data-setbg="assets/img/contact-widget.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__widget__item">
+                                <h4>Tunis </h4>
+                                <p>Rue carthage  2eme-etage </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__widget__item">
+                                <h4>Sousse </h4>
+                                <p>Technopole de sousse  cite hammam marouf sahloul</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="contact__widget__phone">
+                        <span>Nous contacter </span>
+                        <h2>58751130</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact End -->
+
+
+    <!-- Footer Section Begin -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer__about">
+                        <div class="footer__logo">
+                            <a href="./index.html"><img src="assets/img/footer-logo.png" alt=""></a>
+                        </div>
+                        <p>Chez CreditExpress, nous vous offrons des solutions de crédit adaptées à vos besoins.
+                             Mais n'oubliez pas : votre engagement et votre gestion financière sont les clés de votre succès !</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h5>Services</h5>
+                        <div class="footer__widget">
+                            <ul>
+                                <li><a href="#"> Credit Personale</a></li>
+                                <li><a href="#">credit commerciale</a></li>
+                                <li><a href="#">credit en ligne rapide</a></li>
+                                <li><a href="#">avance de tresorerie</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h5>📲 Suivez-nous sur les réseaux sociaux
+                        </h5>
+                        <div class="footer__widget footer__widget--social">
+                            <ul>
+                                <li><a href="#"><i class="fa fa-facebook"></i> Facebook</a></li>
+                                <li><a href="#"><i class="fa fa-instagram"></i> Instagram</a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i> LinkedIn</a></li>
+                                <li><a href="#"><i class="fa fa-skype"></i> Gmail</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
+                    <div class="footer__widget footer__widget--address">
+                        <h5> 🕒 Horaires d’ouverture
+                        </h5>
+                        <p>"Nous sommes à votre disposition 7j/7. Contactez-nous pour toute demande d'information ou assistance."</p>
+                        <ul>
+                            <li>📆 Lundi - Vendredi : 9h00 - 18h00
+                            </li>
+                            <li>📆 Samedi : 10h00 - 14h00
+                            </li>
+                            <li>📆 Dimanche : Fermé
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__copyright">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <ul class="footer__copyright__links">
+                            <li><a href="#">📜 Mentions légales</a></li>
+                            <li><a href="#">Politique de confidentialité</a></li>
+                            
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        <div class="footer__copyright__text">
+                            <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved  <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://www.linkedin.com/in/oussema-chouikha-7230a4233/" target="_blank">ChouikhaOussema</a></p>
+                        </div>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+
+    <!-- Search Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch">+</div>
+            <form class="search-model-form">
+                <input type="text" id="search-input" placeholder="Search here.....">
+            </form>
+        </div>
+    </div>
+    <!-- Search End -->
+
+    <!-- Js Plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/jquery-ui.min.js"></script>
+    <script src="js/jquery.nicescroll.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

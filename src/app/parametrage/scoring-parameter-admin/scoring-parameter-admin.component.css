@@ -1,0 +1,295 @@
+/* General Layout & Typography */
+.scoring-admin-container {
+  padding: 30px;
+  max-width: 1400px; /* Wider container for more content */
+  margin: 40px auto;
+  font-family: 'Inter', 'Roboto', sans-serif; /* Modern font stack */
+  color: #333;
+}
+
+.page-title {
+  font-size: 2.5rem; /* Larger and more impactful title */
+  font-weight: 700;
+  color: #263238;
+  margin-bottom: 40px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 15px;
+  letter-spacing: -0.03em;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100px; /* More prominent underline */
+  height: 5px;
+  background-color: #42a5f5; /* Primary accent color */
+  border-radius: 3px;
+}
+
+/* Card Styling (for Forms and Table) */
+.form-card,
+.table-card {
+  background-color: #ffffff;
+  border-radius: 16px; /* More pronounced rounded corners */
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); /* Softer, deeper shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden; /* Ensures content respects border-radius */
+}
+
+.form-card:hover,
+.table-card:hover {
+  transform: translateY(-5px); /* Lift effect on hover */
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+}
+
+.form-card-header,
+.table-card-header {
+  background-image: linear-gradient(to right, #eceff1, #e0e0e0); /* Subtle gradient header */
+  padding: 24px 30px;
+  border-bottom: 1px solid #dcdcdc;
+  display: flex;
+  align-items: center;
+}
+
+.form-title,
+.table-title {
+  font-size: 1.75rem; /* Consistent title size for sections */
+  font-weight: 600;
+  color: #37474f;
+  letter-spacing: -0.01em;
+}
+
+.form-content,
+.table-content {
+  padding: 30px;
+}
+
+/* Form Field Styling */
+.mat-form-field {
+  width: 100%;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-wrapper {
+  margin: 0;
+  padding-bottom: 0; /* Remove default padding that creates extra space */
+}
+
+.mat-form-field-appearance-outline .mat-form-field-flex {
+  align-items: center;
+}
+
+/* Specific error message styling */
+.mat-error {
+  font-size: 0.8rem;
+  margin-top: 5px;
+  margin-left: 14px; /* Align with input start */
+  color: #f44336;
+}
+
+/* Action Buttons */
+.action-button {
+  border-radius: 10px; /* Slightly more rounded than default */
+  padding: 12px 25px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  min-height: 50px; /* Ensure consistent height for buttons */
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Material button color overrides for a softer palette */
+.mat-flat-button.mat-primary {
+  background-color: #42a5f5; /* Material Blue 400 */
+}
+.mat-flat-button.mat-primary:hover {
+  background-color: #2196f3; /* Material Blue 500 */
+}
+
+.mat-flat-button.mat-accent {
+  background-color: #66bb6a; /* Material Green 400 */
+}
+.mat-flat-button.mat-accent:hover {
+  background-color: #43a047; /* Material Green 600 */
+}
+
+/* Table Styling */
+.scoring-table {
+  min-width: 800px; /* Ensure table remains legible on smaller screens */
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.scoring-table th.mat-header-cell {
+  background-color: #f8f9fa; /* Lighter header background */
+  color: #455a64;
+  font-weight: 600;
+  font-size: 0.95em;
+  padding: 18px 25px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.scoring-table td.mat-cell {
+  padding: 15px 25px;
+  border-bottom: 1px solid #f5f5f5; /* Very light row divider */
+  color: #546e7a;
+  font-size: 0.9em;
+  vertical-align: middle;
+}
+
+.scoring-table .data-row {
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.scoring-table .data-row:hover {
+  background-color: #fcfcfc; /* Subtle hover effect */
+  transform: scale(1.005);
+}
+
+/* Column specific alignment */
+.scoring-table th.text-center,
+.scoring-table td.text-center {
+  text-align: center;
+}
+
+/* Action icons in table */
+.action-icon {
+  font-size: 20px;
+  opacity: 0.7;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.mat-icon-button:hover .action-icon {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.mat-icon-button.mat-accent .action-icon {
+  color: #66bb6a; /* Green for edit */
+}
+
+.mat-icon-button.mat-warn .action-icon {
+  color: #ef5350; /* Red for delete */
+}
+
+/* No data row */
+.no-data-row {
+  text-align: center;
+  font-style: italic;
+  color: #757575;
+  padding: 25px;
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .scoring-admin-container {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 992px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .form-card-header,
+  .table-card-header {
+    padding: 20px 25px;
+  }
+
+  .form-title,
+  .table-title {
+    font-size: 1.5rem;
+  }
+
+  .form-content,
+  .table-content {
+    padding: 25px;
+  }
+
+  .scoring-table {
+    overflow-x: auto; /* Enable horizontal scroll for table */
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-title {
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+  }
+
+  .page-title::after {
+    width: 80px;
+    height: 3px;
+  }
+
+  .form-card,
+  .table-card {
+    border-radius: 12px;
+  }
+
+  .form-card-header,
+  .table-card-header {
+    padding: 18px 20px;
+  }
+
+  .form-title,
+  .table-title {
+    font-size: 1.3rem;
+  }
+
+  .form-content,
+  .table-content {
+    padding: 20px;
+  }
+
+  .row.g-4 {
+    --bs-gutter-x: 1.5rem; /* Bootstrap gutter reduction */
+    --bs-gutter-y: 1.5rem;
+  }
+
+  /* Make form columns stack on smaller screens */
+  .col-md-3,
+  .col-md-2,
+  .col-md-4 {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .col-sm-6 {
+    width: 50%; /* Keep 2 cols on small screens for some elements */
+  }
+
+  .col-sm-12 {
+    width: 100%; /* Make single col on small screens for action buttons */
+  }
+
+  .action-button {
+    padding: 10px 20px;
+    font-size: 0.9em;
+    min-height: 45px;
+  }
+
+  .scoring-table th.mat-header-cell,
+  .scoring-table td.mat-cell {
+    padding: 12px 18px;
+    font-size: 0.85em;
+  }
+
+  .mat-icon-button .mat-icon {
+    font-size: 18px; /* Smaller icons on mobile */
+  }
+}

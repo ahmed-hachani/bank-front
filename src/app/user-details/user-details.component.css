@@ -1,0 +1,322 @@
+/* General Layout & Structure */
+.user-detail-wrapper {
+  padding: 24px;
+  max-width: 1280px; /* Slightly wider for a more spacious feel */
+  margin: 40px auto;
+  font-family: 'Inter', 'Roboto', sans-serif; /* Modern font stack */
+}
+
+.back-button {
+  margin-bottom: 30px;
+  border-radius: 25px; /* Pill-shaped button */
+  padding: 8px 20px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Card Styling */
+.user-card {
+  border-radius: 16px; /* More pronounced rounded corners */
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); /* Softer, more spread out shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #ffffff;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+}
+
+.mat-card-header {
+  background-image: linear-gradient(to right, #eceff1, #e0e0e0); /* Subtle gradient */
+  padding: 24px 30px; /* More padding */
+  border-bottom: 1px solid #dcdcdc; /* Lighter border */
+  display: flex;
+  align-items: center;
+}
+
+.card-title {
+  font-size: 2rem; /* Larger title */
+  font-weight: 700; /* Bolder */
+  color: #263238; /* Darker, professional color */
+  letter-spacing: -0.02em; /* Tighter letter-spacing */
+}
+
+.card-content {
+  padding: 30px; /* More padding */
+  color: #455a64; /* Softer text color */
+}
+
+/* Grid System */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Adaptive columns */
+  gap: 30px; /* Consistent gap */
+}
+
+.grid-column {
+  padding: 10px;
+  border-radius: 12px;
+  background-color: #fcfcfc; /* Slightly off-white background for columns */
+  border: 1px solid #eeeeee;
+}
+
+.column-title {
+  font-size: 1.5rem; /* Section titles */
+  font-weight: 600;
+  color: #37474f;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #cfd8dc; /* Professional blue-grey underline */
+  position: relative;
+}
+
+/* Enhancing column title with a subtle pseudo-element */
+.column-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px; /* Adjust to sit right below the border */
+  width: 50px; /* Short accent line */
+  height: 2px;
+  background-color: #42a5f5; /* Primary color accent */
+}
+
+
+/* Detail List Styling */
+.detail-list {
+  padding: 0;
+  list-style: none;
+}
+
+.detail-list .mat-list-item {
+  height: auto !important;
+  padding: 15px 0; /* More vertical padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* Align items centrally for single line, flex-start for multi-line */
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease; /* Smooth hover effect */
+}
+
+.detail-list .mat-list-item:hover {
+  background-color: #f5f5f5; /* Light highlight on hover */
+}
+
+.detail-list .mat-list-item:last-child .mat-divider {
+  display: none;
+}
+
+.detail-list .mat-divider {
+  border-top-color: #e0e0e0; /* Lighter divider */
+}
+
+.detail-list .label {
+  font-weight: 500; /* Slightly less bold */
+  color: #546e7a; /* Muted color for labels */
+  flex-basis: 40%; /* Adjusted for better alignment */
+  text-align: left;
+  padding-right: 15px;
+  line-height: 1.4; /* Improve readability */
+}
+
+.detail-list .value {
+  flex-basis: 55%; /* Adjusted */
+  text-align: right;
+  font-weight: 600; /* Slightly bolder for values */
+  color: #263238; /* Stronger color for values */
+  word-break: break-word;
+  line-height: 1.4; /* Improve readability */
+}
+
+/* Specific styling for role list items to accommodate the delete button */
+.role-list .mat-list-item {
+  justify-content: flex-start; /* Align to start for roles */
+  gap: 10px; /* Space between role name and button */
+}
+
+.role-list .mat-list-item .label,
+.role-list .mat-list-item .value {
+  flex-basis: auto; /* Allow content to dictate width */
+}
+
+.role-list .mat-list-item .value {
+  flex-grow: 1; /* Allow value to take up remaining space */
+  text-align: left; /* Align role names to the left */
+}
+
+.remove-role-button {
+  margin-left: auto; /* Pushes the button to the right */
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.remove-role-button:hover {
+  opacity: 1;
+}
+
+/* Status Badges */
+.status-approved, .decision-accepted {
+  background-color: #e8f5e9; /* Light green */
+  color: #2e7d32; /* Darker green */
+  padding: 6px 12px; /* More padding */
+  border-radius: 8px; /* Slightly more rounded */
+  font-size: 0.9em; /* Slightly larger font */
+  font-weight: 600;
+  min-width: 90px;
+  text-align: center;
+  display: inline-block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); /* Subtle shadow for badge */
+}
+
+.status-rejected, .decision-rejected {
+  background-color: #ffebee; /* Light red */
+  color: #c62828; /* Darker red */
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+  min-width: 90px;
+  text-align: center;
+  display: inline-block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.status-manual_review, .decision-pending {
+  background-color: #fff3e0; /* Light orange */
+  color: #ef6c00; /* Darker orange */
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  font-weight: 600;
+  min-width: 90px;
+  text-align: center;
+  display: inline-block;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Field & Buttons */
+.mat-form-field {
+  margin-top: 15px; /* Adjust spacing */
+}
+
+.action-button {
+  width: 100%; /* Make buttons full width within their column */
+  margin-top: 15px; /* Space between buttons and content */
+  border-radius: 8px; /* Consistent rounded corners */
+  padding: 10px 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Specific button color adjustments for a softer look */
+.mat-flat-button.mat-primary {
+  background-color: #42a5f5; /* Material Blue 400 */
+}
+.mat-flat-button.mat-primary:hover {
+  background-color: #2196f3; /* Material Blue 500 */
+}
+
+.mat-raised-button.mat-accent {
+  background-color: #66bb6a; /* Material Green 400 */
+}
+.mat-raised-button.mat-accent:hover {
+  background-color: #43a047; /* Material Green 600 */
+}
+
+.mat-raised-button.mat-warn {
+  background-color: #ef5350; /* Material Red 400 */
+}
+.mat-raised-button.mat-warn:hover {
+  background-color: #e53935; /* Material Red 600 */
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .details-grid {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    gap: 25px;
+  }
+}
+
+@media (max-width: 600px) {
+  .user-detail-wrapper {
+    padding: 15px;
+  }
+
+  .mat-card-header {
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 1.7rem;
+  }
+
+  .card-content {
+    padding: 25px;
+  }
+
+  .grid-column {
+    padding: 15px;
+  }
+
+  .column-title {
+    font-size: 1.3rem;
+  }
+
+  .detail-list .mat-list-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 0;
+  }
+  .detail-list .label {
+    flex-basis: 100%;
+    padding-right: 0;
+    margin-bottom: 5px;
+  }
+  .detail-list .value {
+    flex-basis: 100%;
+    text-align: left;
+  }
+
+  .role-list .mat-list-item {
+    flex-direction: row; /* Keep roles in a row if possible */
+    align-items: center;
+    flex-wrap: nowrap; /* Prevent wrapping for roles if possible */
+  }
+
+  .remove-role-button {
+    margin-left: auto; /* Ensure button stays right */
+  }
+}
+
+/* Added a small fade-in animation for the card */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-card {
+  animation: fadeIn 0.5s ease-out forwards;
+}

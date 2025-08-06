@@ -1,0 +1,219 @@
+/* General container and typography */
+.user-list-container {
+  padding: 30px;
+  max-width: 1200px; /* Max width for better content readability */
+  margin: 40px auto;
+  font-family: 'Inter', 'Roboto', sans-serif; /* Modern font stack */
+  color: #333;
+}
+
+.list-title {
+  font-size: 2.2rem; /* Larger, more prominent title */
+  font-weight: 700;
+  color: #263238;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.list-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px; /* Underline accent */
+  height: 4px;
+  background-color: #42a5f5; /* Primary color accent */
+  border-radius: 2px;
+}
+
+/* Search field styling */
+.search-field-wrapper {
+  margin-bottom: 30px;
+  background-color: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.search-field-wrapper:focus-within {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+  background-color: #ffffff;
+}
+
+.mat-form-field {
+  width: 100%;
+}
+
+.mat-form-field-appearance-outline .mat-form-field-wrapper {
+  margin: 0;
+}
+
+/* Table Card Styling */
+.table-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  overflow: hidden; /* Ensures table corners are rounded with card */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* Softer, more pronounced shadow */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.table-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+/* Table specific styles */
+.user-table {
+  min-width: 800px; /* Ensure table doesn't get too cramped on medium screens */
+  border-collapse: separate; /* Allows for border-radius on cells if needed */
+  border-spacing: 0;
+}
+
+.user-table th.mat-header-cell {
+  background-color: #eceff1; /* Light grey header */
+  color: #455a64;
+  font-weight: 600;
+  font-size: 1em;
+  padding: 18px 20px;
+  text-align: left;
+  border-bottom: 1px solid #cfd8dc;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.user-table td.mat-cell {
+  padding: 15px 20px;
+  border-bottom: 1px solid #f0f0f0; /* Lighter cell dividers */
+  color: #546e7a;
+  font-size: 0.95em;
+  vertical-align: middle;
+}
+
+.user-table .user-row {
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.user-table .user-row:hover {
+  background-color: #f5f5f5; /* Light hover effect for rows */
+  transform: scale(1.005); /* Slight scale on hover */
+}
+
+/* Column specific alignment */
+.user-table th.text-center,
+.user-table td.text-center {
+  text-align: center;
+}
+
+/* Roles chips */
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  margin: 2px;
+  border-radius: 20px; /* Pill shape */
+  background-color: #e3f2fd; /* Light blue */
+  color: #1976d2; /* Darker blue */
+  font-size: 0.8em;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.role-chip:hover {
+  background-color: #bbdefb;
+}
+
+/* Status icons */
+.status-icon {
+  font-size: 20px;
+  vertical-align: middle;
+  transition: transform 0.2s ease-out;
+}
+
+.status-icon.status-active {
+  color: #4caf50; /* Green for active */
+}
+
+.status-icon.status-inactive {
+  color: #f44336; /* Red for inactive */
+}
+
+.status-icon:hover {
+  transform: scale(1.2); /* Slight scale on hover */
+}
+
+/* Action icons */
+.action-icon {
+  color: #78909c; /* Muted grey for action icons */
+  transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+}
+
+.action-icon:hover {
+  color: #42a5f5; /* Primary blue on hover */
+  transform: scale(1.1);
+}
+
+/* No data row */
+.no-data-row {
+  text-align: center;
+  font-style: italic;
+  color: #757575;
+  padding: 20px;
+}
+
+/* Paginator styling */
+.paginator {
+  margin-top: 25px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  padding: 10px;
+  color: #546e7a;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .user-table {
+    overflow-x: auto; /* Enable horizontal scrolling for the table */
+    display: block; /* Required for overflow-x to work with mat-table */
+  }
+
+  .user-list-container {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .user-list-container {
+    padding: 15px;
+  }
+
+  .list-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+
+  .list-title::after {
+    width: 60px;
+  }
+
+  .search-field-wrapper {
+    padding: 10px 15px;
+    margin-bottom: 20px;
+  }
+
+  .user-table th.mat-header-cell,
+  .user-table td.mat-cell {
+    padding: 12px 15px;
+    font-size: 0.9em;
+  }
+
+  .role-chip {
+    font-size: 0.75em;
+    padding: 3px 8px;
+  }
+}

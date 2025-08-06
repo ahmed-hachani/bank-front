@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Loanday Template">
+    <meta name="keywords" content="Loanday, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Loanday | Template</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="css/nice-select.css" type="text/css">
+    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="css/jquery-ui.min.css" type="text/css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+   <!-- Offcanvas Menu Begin -->
+    <div class="offcanvas-menu-overlay"></div>
+    <div class="offcanvas-menu-wrapper">
+        <div class="offcanvas__search">
+            <i class="fa fa-search search-switch"></i>
+        </div>
+        <div class="offcanvas__logo">
+        <a routerLink="/home"><img src="assets/img/logo.png" alt=""></a>
+    </div>
+    
+    <nav class="offcanvas__menu mobile-menu">
+        <ul>
+            <li class="active"><a routerLink="/home" routerLinkActive="active">Home</a></li>
+            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+            <li><a href="javascript:void(0)">Pages</a>
+                <ul class="dropdown">
+                    <li><a routerLink="/services/features">Features</a></li>
+                    <li><a routerLink="/services/details">Services Details</a></li>
+                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                </ul>
+            </li>
+            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+        </ul>
+    </nav>
+        <div id="mobile-menu-wrap"></div>
+        <ul class="offcanvas__widget">
+            <li><i class="fa fa-map-marker"></i> 📍 Siège : Cité Ibn Sina, Tunis, Tunisie</li>
+            <li><i class="fa fa-phone"></i> 58751130</li>
+            <li><i class="fa fa-envelope"></i> Info&#64; chouikhaoussema9.gmail.com</li>
+        </ul>
+        <div class="offcanvas__language">
+            <img [src]="'assets/img/flag.png'" alt="flag"/>
+            <span>English</span>
+            <i class="fa fa-angle-down"></i>
+            <ul>
+                <li><a href="#">francais</a></li>
+                <li><a href="#">anglais</a></li>
+            </ul>
+        </div>
+        
+    </div>
+    <!-- Offcanvas Menu End -->
+
+    <!-- Header Section Begin -->
+    <header class="header">
+        
+        <div class="header__top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9">
+                <ul class="header__top__widget">
+                    <li><i class="fa fa-map-marker"></i>📍 Siège : Cité Ibn Sina, Tunis, Tunisie </li>
+                    <li><i class="fa fa-phone"></i> (+216 58751310) </li>
+                    <li><i class="fa fa-envelope"></i> Info&#64;chouikhaoussema9.gmail.com</li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <div class="header__top__right">
+                    <div class="header__top__language">
+                        <img src="assets/img/flag.png" alt="">
+                        <span>Francais</span>
+                        <i class="fa fa-angle-down"></i>
+                        <ul>
+                            <li><a href="#">English</a></li>
+                            <li><a href="#">Bangla</a></li>
+                        </ul>
+                    </div>
+                    <div class="header__auth">
+                                               <a routerLink="/login" class="sign-in-btn">Sign In</a>
+
+                                                <a routerLink="/login" class="sign-up-btn">  Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <div class="container">
+            
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="header__logo">
+                        <a href="./home.component.html"><img src="assets/img/logo.png" alt=""></a>
+
+                    </div>
+                    
+                </div>
+                <div class="col-lg-9">
+                    <div class="header__nav">
+                        <nav class="header__menu">
+                        <ul>
+                            <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+                            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+                            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+                            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+                            <li><a href="javascript:void(0)">Pages</a>
+                                <ul class="dropdown">
+                                    <li><a routerLink="/services/features">Features</a></li>
+                                    <li><a routerLink="/services/details">Services Details</a></li>
+                                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                                </ul>
+                            </li>
+                            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+                        </ul>
+                    </nav>
+                    
+                        <div class="header__search">
+                            <i class="fa fa-search search-switch"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas__open">
+                <span class="fa fa-bars"></span>
+            </div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- Breadcrumb Section Begin -->
+    <div class="breadcrumb-option set-bg" data-setbg="assets/img/breadcrumb/breadcrumb-bg.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="breadcrumb__text">
+                        <h2>About Us</h2>
+                        <div class="breadcrumb__links">
+                            <a href="./home.component.html">Home</a>
+                            <span>About</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- About Section Begin -->
+    <section class="about spad">
+        <div class="container">
+            <div class="about__content">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <div class="about__img">
+                            <img src="assets/img/about/about.jpg" alt="">
+                            <a href="https://www.youtube.com/watch?v=RpvAmG1NNN0"
+                                class="play-btn video-popup"><img src="assets/img/about/video-play.png" alt=""></a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 offset-lg-1">
+                        <div class="about__text">
+                            <h2>Bienvenu chez CreditExpress</h2>
+                            <h4>Cependant, le branding ne se limite pas à un simple logo ou un visuel attractif.</h4>
+                            <p class="first_para">Une présence web puissante est devenue un élément essentiel pour renforcer et valoriser votre marque </p>
+                            <p class="last_para">Nous sommes une entreprise spécialisée dans le financement en ligne, offrant des solutions de crédit rapides, sécurisées et accessibles à tous les Tunisiens.
+                                 Notre mission est de rendre le financement simple et transparent, avec des taux d'intérêt compétitifs et une approche 100% digitale</p>
+                            <a href="#" class="primary-btn">Contact Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4">
+                    <div class="about__item">
+                        <h4>Notre  Vision</h4>
+                        <p>Dans un monde en constante évolution, nous offrons des solutions financières modernes et adaptées aux besoins des Tunisiens.
+                             Nous croyons en un accès simplifié au crédit pour réaliser vos projets personnels et professionnels.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="about__item">
+                        <h4>Notre Mission</h4>
+                        <p>🔹 Fournir des crédits accessibles avec des taux avantageux.
+                            🔹 Simplifier le processus de demande de prêt en quelques clics.
+                            🔹 Garantir une transparence totale et une sécurité absolue.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <div class="about__item">
+                        <h4>Nos Valeur</h4>
+                        <p>✔️ Transparence – Pas de frais cachés.
+                            ✔️ Fiabilité – Un service sécurisé et de confiance.
+                            ✔️ Simplicité – Des démarches rapides et accessibles en ligne.
+                            ✔️ Accompagnement – Une équipe à l'écoute de vos besoins.
+                            
+                            </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- About End -->
+
+    <!-- History Section Begin -->
+    <section class="history spad set-bg" data-setbg="assets/img/history/history-bg.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <h2>Notre Histoire</h2>
+                        <p>Tout a commencé avec une idée simple : faciliter l'accès au crédit en Tunisie grâce à une plateforme numérique rapide, sécurisée et accessible à tous.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="history__img">
+                        <img src="assets/img/history/history-img.jpg" alt="">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="history__text nice-scroll">
+                        <div class="history__item">
+                            <div class="history__indicator"></div>
+                            <span>25th, Mars 2019</span>
+                            <h4> Lancement du projet</h4>
+                            <p>Face aux difficultés administratives et aux délais d'attente interminables dans les demandes de crédit,
+                                 nous avons imaginé une solution innovante : une plateforme en ligne permettant aux particuliers et aux entreprises d'accéder rapidement à des prêts adaptés à leurs besoins.</p>
+                        </div>
+                        <div class="history__item">
+                            <div class="history__indicator"></div>
+                            <span>Julliet 2020</span>
+                            <h4> Première version en ligne</h4>
+                            <p>Après plusieurs mois de développement et de tests, notre plateforme voit le jour ! Désormais, les Tunisiens peuvent simuler leur prêt,
+                                 soumettre leur demande en ligne et recevoir une réponse rapide, sans paperasse compliquée.</p>
+                        </div>
+                        <div class="history__item">
+                            <div class="history__indicator"></div>
+                            <span>  Aujourd'hui</span>
+                            <h4>Expansion et amélioration continue</h4>
+                            <p>Notre mission ne s'arrête pas là ! Nous travaillons continuellement pour enrichir notre offre avec de nouveaux services : prêts personnels, crédits immobiliers,
+                                 financement pour entrepreneurs... Notre ambition est de devenir la référence du crédit en ligne en Tunisie.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- History Section End -->
+
+    <!-- Choose Section Begin -->
+    <section class="choose spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title">
+                        <h2>Pourquoi choisir CreditExpress</h2>
+                        <p>Nous savons que l'obtention d'un crédit peut être un processus long et frustrant. C'est pourquoi nous avons conçu une solution rapide,
+                             transparente et 100 % en ligne pour vous offrir la meilleure expérience possible.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="choose__item">
+                        <img src="assets/img/choose/choose-1.png" alt="">
+                        <h5> Rapidité et Simplicité</h5>
+                        <p>Plus besoin de longues files d'attente et de paperasse compliquée ! Avec notre plateforme, vous pouvez simuler votre prêt,
+                             soumettre votre demande et obtenir une réponse en quelques minutes.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="choose__item">
+                        <img src="assets/img/choose/choose-2.png" alt="">
+                        <h5>Sécurité Maximale</h5>
+                        <p>Nous utilisons les dernières technologies de chiffrement et une authentification sécurisée pour garantir la protection de vos données et de vos transactions financières.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="choose__item">
+                        <img src="assets/img/choose/choose-3.png" alt="">
+                        <h5>Taux d'intérêt compétitifs</h5>
+                        <p>Nous négocions les meilleures conditions du marché pour vous offrir des taux d’intérêt adaptés à vos besoins et à votre capacité de remboursement.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="choose__item">
+                        <img src="assets/img/choose/choose-4.png" alt="">
+                        <h5> Flexibilité des Offres</h5>
+                        <p>Que vous soyez un particulier, un entrepreneur ou une entreprise, nous proposons une gamme variée de crédits</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="choose__item">
+                        <img src="assets/img/choose/choose-5.png" alt="">
+                        <h5>🚀 Avec nous, emprunter n’a jamais été aussi simple et sécurisé !</h5>
+                        <p></p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-6">
+                    <div class="choose__item">
+                        <img src="assets/img/choose/choose-6.png" alt="">
+                        <h5> Accompagnement et Service Client Réactif</h5>
+                        <p>Notre équipe est disponible 7j/7 pour vous accompagner et répondre à toutes vos questions, par téléphone, chat ou e-mail.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Choose Section End -->
+
+    <!-- Call Section Begin -->
+    <section class="call spad set-bg" data-setbg="assets/img/call-bg.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 col-md-6">
+                    <div class="call__text">
+                        <div class="section-title">
+                            <h2>📞 Demander un Rappel
+                            </h2>
+                            <p>Besoin d'informations sur nos offres de crédit ?
+                                 Remplissez le formulaire ci-dessous, et un de nos conseillers vous contactera dans les plus brefs délais !.</p>
+                        </div>
+                        <a href="#">Contactez-nous
+                        </a>
+                    </div>
+                </div>
+                <div class="col-lg-6 offset-lg-1 col-md-6">
+                    <form action="#" class="call__form">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="Nom">
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="Email">
+                            </div>
+                            <div class="col-lg-6">
+                                <input type="text" placeholder="Telephone">
+                            </div>
+                            <div class="col-lg-6">
+                                <select>
+                                    <option value="">choisir un service</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="site-btn"> Envoyer ma demande</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Call Section End -->
+
+    <!-- Team Section Begin -->
+    <section class="team spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6 col-sm-6">
+                    <div class="section-title">
+                        <h2>Notre Equipe</h2>
+                        <p>Rencontrez Notre Équipe
+
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6 col-sm-6 text-right">
+                    <a href="#" class="primary-btn">View All</a>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="team__item set-bg" data-setbg="assets/img/team/team-1.jpg">
+                        <div class="team__text">
+                            <div class="team__title">
+                                <h4>👨‍💼 Oussema Chouikha
+                                </h4>
+                                <span>Fondateur & CEO
+
+                                </span>
+                            </div>
+                            <p>Un leader visionnaire avec une expertise en Business Information Systems et une passion pour l'innovation dans le secteur du crédit en ligne.
+                                 Son objectif est de simplifier et d’accélérer l’accès aux financements pour les particuliers et les entreprises en Tunisie."</p>
+                            <div class="team__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team__item set-bg" data-setbg="assets/img/team/team-2.jpg">
+                        <div class="team__text">
+                            <div class="team__title">
+                                <h4>👩‍💼 Samar </h4>
+                                <span>Directrice Financière</span>
+                            </div>
+                            <p>"Dotée d'une grande rigueur et d'une parfaite maîtrise de la gestion financière,
+                                 Samar veille à la stabilité et à la croissance de l’entreprise en proposant des solutions adaptées aux besoins de nos clients."</p>
+                            <div class="team__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="team__item set-bg" data-setbg="assets/img/team/team-1.jpg">
+                        <div class="team__text">
+                            <div class="team__title">
+                                <h4>Salim</h4>
+                                <span>Responsable du Développement</span>
+                            </div>
+                            <p>Expert en développement informatique, il est derrière l’architecture technique de notre plateforme.
+                                 Grâce à son savoir-faire en Spring Boot et Angular, il garantit une expérience utilisateur fluide et sécurisée."</p>
+                            <div class="team__social">
+                                <a href="#"><i class="fa fa-facebook"></i></a>
+                                <a href="#"><i class="fa fa-twitter"></i></a>
+                                <a href="#"><i class="fa fa-instagram"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Team Section End -->
+
+     <!-- Contact Begin -->
+     <div class="contact-widget set-bg" data-setbg="assets/img/contact-widget.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 col-md-6">
+                    <div class="row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__widget__item">
+                                <h4>Tunis </h4>
+                                <p>Rue carthage  2eme-etage </p>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="contact__widget__item">
+                                <h4>Sousse </h4>
+                                <p>Technopole de sousse  cite hammam marouf sahloul</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="contact__widget__phone">
+                        <span>Nous contacter </span>
+                        <h2>58751130</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Contact End -->
+
+    <!-- Footer Section Begin -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer__about">
+                        <div class="footer__logo">
+                            <a href="./index.html"><img src="assets/img/footer-logo.png" alt=""></a>
+                        </div>
+                        <p>Chez CreditExpress, nous vous offrons des solutions de crédit adaptées à vos besoins.
+                             Mais n'oubliez pas : votre engagement et votre gestion financière sont les clés de votre succès !</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h5>Services</h5>
+                        <div class="footer__widget">
+                            <ul>
+                                <li><a href="#"> Credit Personale</a></li>
+                                <li><a href="#">credit commerciale</a></li>
+                                <li><a href="#">credit en ligne rapide</a></li>
+                                <li><a href="#">avance de tresorerie</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h5>📲 Suivez-nous sur les réseaux sociaux
+                        </h5>
+                        <div class="footer__widget footer__widget--social">
+                            <ul>
+                                <li><a href="#"><i class="fa fa-facebook"></i> Facebook</a></li>
+                                <li><a href="#"><i class="fa fa-instagram"></i> Instagram</a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i> LinkedIn</a></li>
+                                <li><a href="#"><i class="fa fa-skype"></i> Gmail</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
+                    <div class="footer__widget footer__widget--address">
+                        <h5> 🕒 Horaires d’ouverture
+                        </h5>
+                        <p>"Nous sommes à votre disposition 7j/7. Contactez-nous pour toute demande d'information ou assistance."</p>
+                        <ul>
+                            <li>📆 Lundi - Vendredi : 9h00 - 18h00
+                            </li>
+                            <li>📆 Samedi : 10h00 - 14h00
+                            </li>
+                            <li>📆 Dimanche : Fermé
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__copyright">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <ul class="footer__copyright__links">
+                            <li><a href="#">📜 Mentions légales</a></li>
+                            <li><a href="#">Politique de confidentialité</a></li>
+                            
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        <div class="footer__copyright__text">
+                            <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved  <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://www.linkedin.com/in/oussema-chouikha-7230a4233/" target="_blank">ChouikhaOussema</a></p>
+                        </div>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Search Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch">+</div>
+            <form class="search-model-form">
+                <input type="text" id="search-input" placeholder="Search here.....">
+            </form>
+        </div>
+    </div>
+    <!-- Search End -->
+
+    <!-- Js Plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/jquery-ui.min.js"></script>
+    <script src="js/jquery.nicescroll.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

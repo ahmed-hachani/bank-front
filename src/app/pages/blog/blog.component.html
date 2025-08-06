@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="zxx">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Loanday Template">
+    <meta name="keywords" content="Loanday, unica, creative, html">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Loanday | Template</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Css Styles -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="css/elegant-icons.css" type="text/css">
+    <link rel="stylesheet" href="css/nice-select.css" type="text/css">
+    <link rel="stylesheet" href="css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="css/jquery-ui.min.css" type="text/css">
+    <link rel="stylesheet" href="css/owl.carousel.min.css" type="text/css">
+    <link rel="stylesheet" href="css/slicknav.min.css" type="text/css">
+    <link rel="stylesheet" href="css/style.css" type="text/css">
+</head>
+
+<body>
+    <!-- Page Preloder -->
+    <div id="preloder">
+        <div class="loader"></div>
+    </div>
+
+  <!-- Offcanvas Menu Begin -->
+    <div class="offcanvas-menu-overlay"></div>
+    <div class="offcanvas-menu-wrapper">
+        <div class="offcanvas__search">
+            <i class="fa fa-search search-switch"></i>
+        </div>
+        <div class="offcanvas__logo">
+        <a routerLink="/home"><img src="assets/img/logo.png" alt=""></a>
+    </div>
+    
+    <nav class="offcanvas__menu mobile-menu">
+        <ul>
+            <li class="active"><a routerLink="/home" routerLinkActive="active">Home</a></li>
+            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+            <li><a href="javascript:void(0)">Pages</a>
+                <ul class="dropdown">
+                    <li><a routerLink="/services/features">Features</a></li>
+                    <li><a routerLink="/services/details">Services Details</a></li>
+                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                </ul>
+            </li>
+            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+        </ul>
+    </nav>
+        <div id="mobile-menu-wrap"></div>
+        <ul class="offcanvas__widget">
+            <li><i class="fa fa-map-marker"></i> 📍 Siège : Cité Ibn Sina, Tunis, Tunisie</li>
+            <li><i class="fa fa-phone"></i> 58751130</li>
+            <li><i class="fa fa-envelope"></i> Info&#64; chouikhaoussema9.gmail.com</li>
+        </ul>
+        <div class="offcanvas__language">
+            <img [src]="'assets/img/flag.png'" alt="flag"/>
+            <span>English</span>
+            <i class="fa fa-angle-down"></i>
+            <ul>
+                <li><a href="#">francais</a></li>
+                <li><a href="#">anglais</a></li>
+            </ul>
+        </div>
+        
+    </div>
+    <!-- Offcanvas Menu End -->
+
+    <!-- Header Section Begin -->
+    <header class="header">
+        
+        <div class="header__top">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-9">
+                <ul class="header__top__widget">
+                    <li><i class="fa fa-map-marker"></i>📍 Siège : Cité Ibn Sina, Tunis, Tunisie </li>
+                    <li><i class="fa fa-phone"></i> (+216 58751310) </li>
+                    <li><i class="fa fa-envelope"></i> Info&#64;chouikhaoussema9.gmail.com</li>
+                </ul>
+            </div>
+            <div class="col-lg-3">
+                <div class="header__top__right">
+                    <div class="header__top__language">
+                        <img src="assets/img/flag.png" alt="">
+                        <span>Francais</span>
+                        <i class="fa fa-angle-down"></i>
+                        <ul>
+                            <li><a href="#">English</a></li>
+                            <li><a href="#">Bangla</a></li>
+                        </ul>
+                    </div>
+                    <div class="header__auth">
+                                               <a routerLink="/login" class="sign-in-btn">Sign In</a>
+
+                                                <a routerLink="/login" class="sign-up-btn">  Sign Up</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <div class="container">
+            
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="header__logo">
+                        <a href="./home.component.html"><img src="assets/img/logo.png" alt=""></a>
+
+                    </div>
+                    
+                </div>
+                <div class="col-lg-9">
+                    <div class="header__nav">
+                        <nav class="header__menu">
+                        <ul>
+                            <li><a routerLink="/home" routerLinkActive="active">Home</a></li>
+                            <li><a routerLink="/about" routerLinkActive="active">About</a></li>
+                            <li><a routerLink="/services" routerLinkActive="active">Services</a></li>
+                            <li><a routerLink="/blog" routerLinkActive="active">Blog</a></li>
+                            <li><a href="javascript:void(0)">Pages</a>
+                                <ul class="dropdown">
+                                    <li><a routerLink="/services/features">Features</a></li>
+                                    <li><a routerLink="/services/details">Services Details</a></li>
+                                    <li><a routerLink="/blog/details">Blog Details</a></li>
+                                </ul>
+                            </li>
+                            <li><a routerLink="/contact" routerLinkActive="active">Contact</a></li>
+                        </ul>
+                    </nav>
+                    
+                        <div class="header__search">
+                            <i class="fa fa-search search-switch"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas__open">
+                <span class="fa fa-bars"></span>
+            </div>
+        </div>
+    </header>
+    <!-- Header Section End -->
+
+    <!-- Breadcrumb Section Begin -->
+    <div class="breadcrumb-option set-bg" data-setbg="assets/img/breadcrumb/breadcrumb-bg.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="breadcrumb__text">
+                        <h2>Our Blog</h2>
+                        <div class="breadcrumb__links">
+                            <a href="./index.html">Home</a>
+                            <span>Blog</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Breadcrumb Section End -->
+
+    <!-- Blog Section Begin -->
+    <section class="blog spad">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-md-7">
+                    <div class="blog__item">
+                        <div class="blog__item__img">
+                            <img src="assets/img/blog/blog-1.jpg" alt="">
+                        </div>
+                        <div class="blog__item__text">
+                            <h3><a href="./blog-details.html">Comprendre votre capacité d’emprunt avant de postuler
+</a></h3>
+                            <ul>
+                                <li><i class="fa fa-clock-o"></i> 19 mai, 2025</li>
+                                <li><i class="fa fa-user"></i>  ✍️ Par CreditExpress</li>
+                            </ul>
+                            <p>Découvrez comment évaluer votre solvabilité et éviter les refus de crédit.
+
+</p>
+                            <a href="#" class="read__more">Lire la suite  <i class="fa fa-long-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog__item">
+                        <div class="blog__item__img">
+                            <img src="assets/img/blog/blog-2.jpg" alt="">
+                        </div>
+                        <div class="blog__item__text">
+                            <h3><a href="./blog-details.html">Crédit personnel vs crédit commercial : lequel choisir ?
+</a></h3>
+                            <ul>
+                                <li><i class="fa fa-clock-o"></i> 19 Mai, 2025</li>
+                                <li><i class="fa fa-user"></i> ✍️ Par CreditExpress</li>
+                            </ul>
+                            <p>Faites la différence entre les deux types de crédits et choisissez la meilleure option pour vos besoins.
+
+</p>
+                            <a href="#" class="read__more">Lire la suite <i class="fa fa-long-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog__item">
+                        <div class="blog__item__img">
+                            <img src="assets/img/blog/blog-3.jpg" alt="">
+                        </div>
+                        <div class="blog__item__text">
+                            <h3><a href="./blog-details.html">3 étapes pour simuler votre crédit en ligne
+</a></h3>
+                            <ul>
+                                <li><i class="fa fa-clock-o"></i> 19 mai, 2025</li>
+                                <li><i class="fa fa-user"></i> ✍️ Par CreditExpress</li>
+                            </ul>
+                            <p>La simulation de crédit n’a jamais été aussi simple. Suivez notre guide pour commencer.
+
+</p>
+                            <a href="#" class="read__more">Lire la suite <i class="fa fa-long-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog__item">
+                        <div class="blog__item__img">
+                            <img src="assets/img/blog/blog-4.jpg" alt="">
+                        </div>
+                        <div class="blog__item__text">
+                            <h3><a href="./blog-details.html">Astuces pour une gestion financière saine avec un crédit
+</a></h3>
+                            <ul>
+                                <li><i class="fa fa-clock-o"></i> 19 mai , 2025</li>
+                                <li><i class="fa fa-user"></i> ✍️ Par CreditExpress</li>
+                            </ul>
+                            <p>Apprenez à gérer vos mensualités intelligemment pour éviter les dettes excessives.
+
+</p>
+                            <a href="#" class="read__more">Lire la suite <i class="fa fa-long-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="blog__pagination">
+                        <a href="#"><i class="fa fa-long-arrow-left"></i> Pre</a>
+                        <a href="#">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <a href="#">Next <i class="fa fa-long-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-5">
+                    <div class="blog__sidebar">
+                        <div class="blog__sidebar__search">
+                            <h5>Search</h5>
+                            <form action="#">
+                                <input type="text" placeholder="Rechercher un article, une astuce, ou un mot-clé...
+">
+                                <button type="submit"><i class="fa fa-search"></i></button>
+                            </form>
+                        </div>
+                        <div class="blog__sidebar__categories">
+                            <h5>Categories</h5>
+                            <ul>
+                                <li><a href="#">Simulation de crédit  <span>10</span></a></li>
+                                <li><a href="#">Financement personnel <span>20</span></a></li>
+                                <li><a href="#">Crédit commercial <span>07</span></a></li>
+                                <li><a href="#">Conseils financiers <span>22</span></a></li>
+                                <li><a href="#">Actualités du secteur  <span>19</span></a></li>
+                            </ul>
+                        </div>
+                        <div class="blog__sidebar__recent">
+                            <h5>Recent Post</h5>
+                            <a href="#" class="blog__sidebar__recent__item">
+                                <div class="blog__sidebar__recent__item__pic">
+                                    <img src="assets/img/blog/br-1.jpg" alt="">
+                                </div>
+                                <div class="blog__sidebar__recent__item__text">
+                                    <h6>Promote With Postcards</h6>
+                                    <p><i class="fa fa-clock-o"></i> 19th March, 2019</p>
+                                </div>
+                            </a>
+                            <a href="#" class="blog__sidebar__recent__item">
+                                <div class="blog__sidebar__recent__item__pic">
+                                    <img src="assets/img/blog/br-2.jpg" alt="">
+                                </div>
+                                <div class="blog__sidebar__recent__item__text">
+                                    <h6>Bidding Directories</h6>
+                                    <p><i class="fa fa-clock-o"></i> 19th March, 2019</p>
+                                </div>
+                            </a>
+                            <a href="#" class="blog__sidebar__recent__item">
+                                <div class="blog__sidebar__recent__item__pic">
+                                    <img src="img/blog/br-3.jpg" alt="">
+                                    <img src="assets/img/blog/br-3.jpg" alt="">
+                                </div>
+                                <div class="blog__sidebar__recent__item__text">
+                                    <h6>Kook 2 Director Add Url</h6>
+                                    <p><i class="fa fa-clock-o"></i> 19th March, 2019</p>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="blog__sidebar__tags">
+                            <h5>Popular Tag</h5>
+                            <a href="#">Business</a>
+                            <a href="#">Marketing</a>
+                            <a href="#">Payment</a>
+                            <a href="#">Travel</a>
+                            <a href="#">Finance</a>
+                            <a href="#">Videos</a>
+                            <a href="#">Ideas</a>
+                            <a href="#">Unique</a>
+                            <a href="#">Music</a>
+                            <a href="#">Key</a>
+                        </div>
+                        <div class="blog__sidebar__social">
+                            <h5>Follow Us</h5>
+                            <div class="blog__sidebar__social__links">
+                                <a href="#" class="facebook"><i class="fa fa-facebook"></i></a>
+                                <a href="#" class="twitter"><i class="fa fa-twitter"></i></a>
+                                <a href="#" class="google"><i class="fa fa-google"></i></a>
+                                <a href="#" class="skype"><i class="fa fa-skype"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Blog End -->
+
+     <!-- Footer Section Begin -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="footer__about">
+                        <div class="footer__logo">
+                            <a href="./index.html"><img src="assets/img/footer-logo.png" alt=""></a>
+                        </div>
+                        <p>Chez CreditExpress, nous vous offrons des solutions de crédit adaptées à vos besoins.
+                             Mais n'oubliez pas : votre engagement et votre gestion financière sont les clés de votre succès !</p>
+                    </div>
+                </div>
+                <div class="col-lg-2 offset-lg-1 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h5>Services</h5>
+                        <div class="footer__widget">
+                            <ul>
+                                <li><a href="#"> Credit Personale</a></li>
+                                <li><a href="#">credit commerciale</a></li>
+                                <li><a href="#">credit en ligne rapide</a></li>
+                                <li><a href="#">avance de tresorerie</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-sm-6">
+                    <div class="footer__widget">
+                        <h5>📲 Suivez-nous sur les réseaux sociaux
+                        </h5>
+                        <div class="footer__widget footer__widget--social">
+                            <ul>
+                                <li><a href="#"><i class="fa fa-facebook"></i> Facebook</a></li>
+                                <li><a href="#"><i class="fa fa-instagram"></i> Instagram</a></li>
+                                <li><a href="#"><i class="fa fa-twitter"></i> LinkedIn</a></li>
+                                <li><a href="#"><i class="fa fa-skype"></i> Gmail</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 offset-lg-1 col-md-6 col-sm-6">
+                    <div class="footer__widget footer__widget--address">
+                        <h5> 🕒 Horaires d'ouverture
+                        </h5>
+                        <p>"Nous sommes à votre disposition 7j/7. Contactez-nous pour toute demande d'information ou assistance."</p>
+                        <ul>
+                            <li>📆 Lundi - Vendredi : 9h00 - 18h00
+                            </li>
+                            <li>📆 Samedi : 10h00 - 14h00
+                            </li>
+                            <li>📆 Dimanche : Fermé
+
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__copyright">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6">
+                        <ul class="footer__copyright__links">
+                            <li><a href="#">📜 Mentions légales</a></li>
+                            <li><a href="#">Politique de confidentialité</a></li>
+                            
+                        </ul>
+                    </div>
+                    <div class="col-lg-6 col-md-6">
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                        <div class="footer__copyright__text">
+                            <p>Copyright &copy;<script>document.write(new Date().getFullYear());</script> All rights reserved  <i class="fa fa-heart" aria-hidden="true"></i> by <a href="https://www.linkedin.com/in/oussema-chouikha-7230a4233/" target="_blank">ChouikhaOussema</a></p>
+                        </div>
+                        <!-- Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer Section End -->
+
+    <!-- Search Begin -->
+    <div class="search-model">
+        <div class="h-100 d-flex align-items-center justify-content-center">
+            <div class="search-close-switch">+</div>
+            <form class="search-model-form">
+                <input type="text" id="search-input" placeholder="Search here.....">
+            </form>
+        </div>
+    </div>
+    <!-- Search End -->
+
+    <!-- Js Plugins -->
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/jquery-ui.min.js"></script>
+    <script src="js/jquery.nicescroll.min.js"></script>
+    <script src="js/jquery.magnific-popup.min.js"></script>
+    <script src="js/jquery.slicknav.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

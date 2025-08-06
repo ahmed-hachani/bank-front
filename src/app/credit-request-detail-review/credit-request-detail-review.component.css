@@ -1,0 +1,235 @@
+.credit-request-detail-wrapper {
+  padding: 20px;
+  background-color: #f5f7fa; /* Light background for the whole page */
+  min-height: 100vh;
+}
+
+.back-button {
+  margin-bottom: 20px;
+  border-radius: 8px; /* Slightly rounded corners */
+  background-color: #182143; /* New background color for the button */
+  color: white; /* Ensure text color is white for good contrast */
+}
+.back-button:hover {
+  background-color: #2a3a6b; /* A slightly lighter shade for hover effect */
+  /* Or you can use a darker shade for hover: background-color: #0e1329; */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.credit-request-card {
+  border-radius: 12px; /* More pronounced rounded corners for the card */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); /* Stronger, softer shadow */
+  overflow: hidden; /* Ensures border-radius applies correctly */
+}
+
+.card-header {
+  background-color: #182143; /* Dark blue for the header background */
+  color: white; /* Keep the main title text white for contrast */
+  padding: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.card-subtitle {
+  font-size: 1.1em;
+  color: #88c417; /* Green for the subtitle text */
+  opacity: 1; /* Ensure full opacity for the new color */
+}
+
+.request-id {
+  font-weight: 700;
+  color: #cceeff; /* This might need to be darker, e.g., #b0d970, if it clashes */
+  margin-left: 10px;
+}
+
+.card-subtitle {
+  font-size: 1.1em;
+  opacity: 0.9;
+}
+
+.card-content {
+  padding: 30px;
+  background-color: #ffffff;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px; /* Increased gap for more breathing room */
+}
+
+.grid-column {
+  background-color: #fcfcfc; /* Slightly different background for columns */
+  padding: 25px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.column-title {
+  font-size: 1.4em;
+  color: #333;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #007bff; /* Accent color for titles */
+  padding-bottom: 10px;
+  font-weight: 600;
+}
+
+mat-list-item {
+  padding: 12px 0 !important; /* Adjust padding for list items */
+  font-size: 1.05em;
+  color: #555;
+}
+
+mat-list-item strong {
+  color: #333;
+  min-width: 150px; /* Align labels */
+  display: inline-block;
+  margin-right: 10px;
+  font-weight: 500;
+}
+
+mat-divider {
+  margin: 0 !important; /* Ensure no extra space around dividers */
+  border-top-color: #eee;
+}
+
+/* Badges for Score, Status, Decision */
+.score-badge,
+.status-badge,
+.decision-badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: white;
+  margin-left: 10px;
+  font-size: 0.9em;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-badge.high {
+  background-color: #28a745; /* Green for high score */
+}
+
+.score-badge.medium {
+  background-color: #ffc107; /* Yellow/Orange for medium score */
+  color: #333; /* Darker text for readability on yellow */
+}
+
+.score-badge.low {
+  background-color: #dc3545; /* Red for low score */
+}
+
+.status-badge.pending {
+  background-color: #ffc107;
+  color: #333;
+}
+.status-badge.manual_review {
+  background-color: #17a2b8; /* Info blue for manual review */
+}
+.status-badge.accepted {
+  background-color: #28a745;
+}
+.status-badge.rejected {
+  background-color: #dc3545;
+}
+.status-badge.validated {
+  background-color: #20c997; /* Teal for validated */
+}
+
+.decision-badge.pending {
+  background-color: #6c757d; /* Grey for pending decision */
+}
+.decision-badge.validated {
+  background-color: #28a745;
+}
+.decision-badge.rejected {
+  background-color: #dc3545;
+}
+
+
+.cin-image-card {
+  margin-top: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+  background-color: #ffffff;
+  padding: 20px;
+}
+
+.cin-image-title {
+  font-size: 1.3em;
+  color: #333;
+  margin-bottom: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.image-container {
+  max-width: 600px; /* Max width for image container */
+  margin: 0 auto; /* Center the image */
+  overflow: hidden;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+}
+
+.image-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-actions {
+  padding: 20px 30px;
+  border-top: 1px solid #eee;
+  background-color: #f9f9f9;
+  display: flex;
+  justify-content: flex-end; /* Align buttons to the right */
+  gap: 15px; /* Space between buttons */
+}
+
+.card-actions button {
+  padding: 10px 20px;
+  font-size: 1.05em;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease-in-out;
+}
+
+.card-actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .details-grid {
+    grid-template-columns: 1fr; /* Stack columns on smaller screens */
+    gap: 20px;
+  }
+
+  .card-header {
+    padding: 15px;
+  }
+
+  .card-title {
+    font-size: 1.5em;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .card-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card-actions button {
+    margin-bottom: 10px;
+  }
+}

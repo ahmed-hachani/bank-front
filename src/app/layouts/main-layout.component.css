@@ -1,0 +1,65 @@
+/* Global Reset and Body Styles */
+body {
+  margin: 0;
+  font-family: 'Inter', 'Poppins', sans-serif; /* Prioritize Inter for general text, Poppins for headings */
+  background-color: #f5f7fa; /* Light background for the entire page */
+  color: #333;
+  line-height: 1.6;
+}
+
+/* Layout Container */
+.main-layout-wrapper {
+  display: flex;
+  min-height: calc(100vh - 64px); /* Assuming header is 64px tall, adjust if needed */
+  /* This calculation ensures content takes up remaining viewport height below header */
+}
+
+/* Sidebar Area */
+.app-sidebar {
+  width: 260px; /* Slightly wider sidebar for more content */
+  flex-shrink: 0; /* Prevents sidebar from shrinking */
+  background-color: #ffffff; /* Clean white background */
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.08); /* More refined shadow */
+  position: sticky; /* Sticky positioning for sidebar as content scrolls */
+  top: 64px; /* Sticks below the header */
+  height: calc(100vh - 64px); /* Fills remaining height */
+  overflow-y: auto; /* Enable scrolling for long sidebars */
+  padding: 20px 0; /* Padding inside the sidebar for the navigation */
+  transition: width 0.3s ease; /* Smooth transition for potential future collapse */
+}
+
+/* Main Content Area */
+.app-main-content {
+  flex-grow: 1; /* Allows content area to take up remaining space */
+  padding: 30px; /* Generous padding for content */
+  background-color: #f9fbfd; /* Slightly different background from body for subtle contrast */
+  overflow-y: auto; /* Allows content to scroll independently */
+}
+
+/* Responsive adjustments for layout */
+@media (max-width: 992px) {
+  .app-sidebar {
+    width: 70px; /* Collapse sidebar on medium screens */
+  }
+  .app-sidebar:hover {
+    width: 260px; /* Expand on hover for collapsed state (requires JS to handle this properly) */
+  }
+  /* You'd likely need JavaScript/Angular logic to truly collapse/expand the sidebar
+     and manage content pushing/overlaying. This CSS is just a starting point. */
+}
+
+@media (max-width: 768px) {
+  .main-layout-wrapper {
+    flex-direction: column; /* Stack sidebar and content vertically on small screens */
+  }
+  .app-sidebar {
+    width: 100%; /* Full width for sidebar on small screens */
+    height: auto; /* Auto height to fit content */
+    position: static; /* No longer sticky */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Shadow at bottom */
+    padding: 15px; /* Adjust padding */
+  }
+  .app-main-content {
+    padding: 20px; /* Adjust content padding */
+  }
+}

@@ -1,0 +1,8 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-offcanvas-menu',
+  templateUrl: './offcanvas-menu.component.html',
+  standalone: true
+})
+export class OffcanvasMenuComponent {}

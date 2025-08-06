@@ -1,0 +1,26 @@
+<!-- Testimonial Section Begin -->
+<div class="testimonial spad set-bg" [style.backgroundImage]="'url(/assets/img/testimonial/testimonial-bg.jpg)'">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="section-title">
+                    <h2>Ce que disent les clients</h2>
+                    <p>✅ +2000 prêts accordés avec succès
+                        ✅ 98% de satisfaction client
+                        ✅ Des partenaires financiers de confiance</p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-3" *ngFor="let t of testimonials">
+                <div class="testimonial__item">
+                    <img [src]="'/' + t.img" alt="">
+                    <h5>{{ t.name }}</h5>
+                    <span>{{ t.role }}</span>
+                    <p>{{ t.text }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Testimonial Section End -->

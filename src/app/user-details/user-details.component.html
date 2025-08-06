@@ -1,0 +1,178 @@
+<div class="user-detail-wrapper">
+  <button mat-flat-button color="primary" (click)="goBack()" class="back-button">
+    <mat-icon>arrow_back</mat-icon>
+    Retour
+  </button>
+
+  <div class="container py-4" *ngIf="user">
+    <mat-card class="user-card mat-elevation-z4">
+      <mat-card-header>
+        <mat-card-title class="card-title">Détails de l'utilisateur</mat-card-title>
+      </mat-card-header>
+      <mat-card-content class="card-content">
+        <div class="details-grid">
+          <div class="grid-column">
+            <h3 class="column-title">Informations Personnelles</h3>
+            <mat-list role="list" class="detail-list">
+              <mat-list-item>
+                <span class="label">Nom:</span>
+                <span class="value">{{ user.firstname }} {{ user.lastname }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Nom d'utilisateur:</span>
+                <span class="value">{{ user.username }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Email:</span>
+                <span class="value">{{ user.email }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">CIN:</span>
+                <span class="value">{{ user.cin }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Genre:</span>
+                <span class="value">{{ user.gender }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Nationalité:</span>
+                <span class="value">{{ user.nationality }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Lieu de naissance:</span>
+                <span class="value">{{ user.placeOfBirth }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Date de naissance:</span>
+                <span class="value">{{ user.dateOfBirth | date }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Statut:</span>
+                <span
+                  class="value"
+                  [ngClass]="{
+                    'status-approved': user.enabled,
+                    'status-rejected': !user.enabled
+                  }"
+                >
+                  {{ user.enabled ? "Actif" : "Inactif" }}
+                </span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Mot de passe à modifier ?</span>
+                <span class="value">{{ user.passwordNeedToBeModified ? "Oui" : "Non" }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+            </mat-list>
+
+            <button mat-raised-button color="accent" class="action-button mt-4" (click)="toggleStatus()">
+              {{ user.enabled ? "Désactiver" : "Activer" }} l'utilisateur
+            </button>
+          </div>
+
+          <div class="grid-column">
+            <h3 class="column-title">Rôles & Gestion</h3>
+            <mat-list role="list" class="detail-list role-list">
+              <ng-container *ngIf="user.roles && user.roles.length > 0; else noRoles">
+                <mat-list-item *ngFor="let role of user.roles">
+                  <span class="label">Rôle:</span>
+                  <span class="value">{{ role }}</span>
+                  <button
+                    mat-icon-button
+                    color="warn"
+                    (click)="removeRole(role)"
+                    matTooltip="Supprimer le rôle"
+                    class="remove-role-button"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </mat-list-item>
+                <mat-divider *ngIf="user.roles.length > 0"></mat-divider>
+              </ng-container>
+              <ng-template #noRoles>
+                <mat-list-item>
+                  <span class="value">Aucun rôle attribué.</span>
+                </mat-list-item>
+                <mat-divider></mat-divider>
+              </ng-template>
+            </mat-list>
+
+            <mat-form-field appearance="outline" class="w-100 mt-3">
+              <mat-label>Ajouter un rôle</mat-label>
+              <mat-select [(ngModel)]="newRole" name="role">
+                <mat-option *ngFor="let role of availableRoles" [value]="role.name">
+                  {{ role.name }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <button
+              mat-flat-button
+              color="primary"
+              class="action-button mt-2"
+              (click)="addRole()"
+              [disabled]="!newRole"
+            >
+              Ajouter le rôle
+            </button>
+
+            <button mat-raised-button color="warn" class="action-button mt-4" (click)="deleteUser()">
+              Supprimer l'utilisateur
+            </button>
+          </div>
+          <div class="grid-column">
+            <h3 class="column-title">Historique</h3>
+            <mat-list role="list" class="detail-list">
+              <mat-list-item>
+                <span class="label">Dernière connexion:</span>
+                <span class="value">{{ user.lastLogin | date : "short" }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Créé par:</span>
+                <span class="value">{{ user.createBy }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Date de création:</span>
+                <span class="value">{{ user.createdDate | date : "short" }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Modifié par:</span>
+                <span class="value">{{ user.lastModifiedBy }}</span>
+              </mat-list-item>
+              <mat-divider></mat-divider>
+
+              <mat-list-item>
+                <span class="label">Dernière modification:</span>
+                <span class="value">{{ user.lastModifiedDate | date : "short" }}</span>
+              </mat-list-item>
+            </mat-list>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

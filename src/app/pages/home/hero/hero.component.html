@@ -1,0 +1,49 @@
+<!-- Hero Section Begin -->
+<section class="hero set-bg"
+         [style.backgroundImage]="'url(/assets/img/hero-bg.jpg)'">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-5">
+                <div class="hero__text">
+                    <h2>Trouvez le meilleur paiement mensuel</h2>
+                    <p> Demandez notre prêt commercial en quelques minutes, sans douleur</p>
+                    <a routerLink="/simulation1" class="primary-btn">Commencer</a>
+                    <a routerLink="/login" class="primary-btn howit-btn">Create your account  </a>
+                </div>
+            </div>
+            <div class="col-lg-5 offset-lg-2">
+                <div class="hero__form">
+                    <h3> Combien avez-vous besoin ?</h3>
+                    <form action="#">
+                        <div class="input-list">
+                            <div class="input-list-item">
+                                <p>Montant du prêt (TND):</p>
+                                <input type="text">
+                            </div>
+                            <div class="input-list-item">
+                                <p> Durée (mois):</p>
+                                <input type="text">
+                            </div>
+                        </div>
+                        <div class="input-full-width">
+                            <p>Remboursement:</p>
+                            <input type="text">
+                        </div>
+                        <div class="input-list last">
+                            <div class="input-list-item">
+                                <p>Nom:</p>
+                                <input type="text">
+                            </div>
+                            <div class="input-list-item">
+                                <p>Numero tel:</p>
+                                <input type="text">
+                            </div>
+                        </div>
+                        <a routerLink="/simulation1" class="primary-btn">Obtenez votre prêt dès maintenant!</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Hero Section End -->

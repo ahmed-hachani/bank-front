@@ -1,0 +1,13 @@
+<div class="card p-4">
+  <h3>Paramétrage du Taux d'intérêt</h3>
+  <form (ngSubmit)="saveRate()" #rateForm="ngForm">
+    <label for="rateInput" class="form-label">Taux actuel (%)</label>
+    <input type="number" class="form-control" [(ngModel)]="rate" name="rate" min="0.1" step="0.1" required>
+
+    <button class="btn btn-primary mt-3" [disabled]="rateForm.invalid">Mettre à jour</button>
+  </form>
+
+  <div *ngIf="message" class="alert alert-success mt-3">
+    {{ message }}
+  </div>
+</div>

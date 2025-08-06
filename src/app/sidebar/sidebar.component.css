@@ -1,0 +1,154 @@
+/* Sidebar Nav Structure */
+.sidebar-nav {
+  /* No fixed width or height here, as the parent .app-sidebar handles it */
+  padding: 10px 15px; /* Padding for the navigation content */
+  font-family: 'Inter', sans-serif;
+}
+
+.nav-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-menu li {
+  margin-bottom: 8px; /* Reduced margin for tighter spacing */
+}
+
+/* Base Nav Link Style */
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* Space between icon and text */
+  color: #555;
+  text-decoration: none;
+  font-size: 15px; /* Slightly smaller font for refined look */
+  font-weight: 500;
+  padding: 10px 15px; /* Vertical and horizontal padding */
+  border-radius: 10px; /* More rounded corners */
+  transition: all 0.2s ease-in-out; /* Smooth transitions */
+  white-space: nowrap; /* Prevent text wrapping */
+  overflow: hidden; /* Hide overflow if sidebar is collapsed */
+  text-overflow: ellipsis; /* Show ellipsis for truncated text */
+}
+
+/* Nav Link Icons */
+.nav-icon {
+  font-size: 20px; /* Standard icon size */
+  min-width: 20px; /* Ensure icon doesn't shrink */
+  color: #78909c; /* Muted icon color */
+  transition: color 0.2s ease-in-out;
+}
+
+/* Nav Link Text */
+.nav-text {
+  flex-grow: 1; /* Allows text to take available space */
+}
+
+/* Active and Hover States for Nav Links */
+.nav-link:hover {
+  background-color: #e8f0fe; /* Lighter blue on hover */
+  color: #1a73e8; /* Google Blue */
+}
+
+.nav-link.active {
+  background-color: #d2e3fc; /* A more distinct active background */
+  color: #0056b3; /* Darker primary blue for active text */
+  font-weight: 600; /* Bolder text for active state */
+  box-shadow: 0 3px 8px rgba(0, 86, 179, 0.15); /* Subtle shadow for active item */
+}
+
+.nav-link.active .nav-icon {
+  color: #0056b3; /* Active icon color */
+}
+
+/* Dropdown specific styles */
+/* Dropdown specific styles */
+.nav-item-dropdown {
+  margin-bottom: 8px; /* Consistent margin */
+}
+
+.dropdown-toggle {
+  cursor: pointer; /* Indicates it's clickable */
+  justify-content: space-between; /* Pushes arrow to the right */
+}
+
+.dropdown-arrow {
+  font-size: 18px;
+  transition: transform 0.3s ease-in-out;
+}
+
+.nav-item-dropdown.open .dropdown-arrow {
+  transform: rotate(180deg); /* Rotate arrow when dropdown is open */
+}
+
+.dropdown-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 0; /* **Crucial: Hidden by default** */
+  overflow: hidden; /* **Crucial: Hides overflow when collapsed** */
+  transition: max-height 0.3s ease-in-out; /* Smooth expand/collapse transition */
+}
+
+.nav-item-dropdown.open .dropdown-menu {
+  max-height: 500px; /* **Increase this value significantly** if your sub-menu content is long. */
+  /* A value large enough to *always* contain all dropdown items. */
+  /* For example, 200px might not be enough if you have many items or large font sizes. */
+}
+
+.dropdown-menu li {
+  margin-bottom: 5px; /* Smaller margin for sub-items */
+}
+
+
+
+.sub-nav-link {
+  padding-left: 45px; /* Indent sub-items */
+  font-size: 14px; /* Slightly smaller font for sub-items */
+  color: #616161; /* Slightly lighter color for sub-items */
+}
+
+.sub-nav-link .nav-icon {
+  font-size: 18px; /* Smaller icons for sub-items */
+  color: #9e9e9e; /* Even more muted icon color */
+}
+
+.sub-nav-link:hover {
+  background-color: #f0f4f7; /* Very light hover for sub-items */
+  color: #424242; /* Slightly darker text on hover */
+}
+
+.sub-nav-link.active {
+  background-color: #e0eaf6; /* Active background for sub-items */
+  color: #1a73e8; /* Active text for sub-items */
+  font-weight: 600;
+  box-shadow: none; /* No shadow for sub-items */
+}
+
+.sub-nav-link.active .nav-icon {
+  color: #1a73e8;
+}
+
+/* Hide text when sidebar is collapsed (for smaller screens or future features) */
+/* This part would typically be controlled by a JS class toggle on .app-sidebar */
+.app-sidebar.collapsed .nav-text,
+.app-sidebar.collapsed .dropdown-arrow {
+  display: none;
+}
+
+.app-sidebar.collapsed .nav-link {
+  justify-content: center; /* Center icons when text is hidden */
+  padding: 10px; /* Adjusted padding */
+}
+
+.app-sidebar.collapsed .nav-icon {
+  margin-right: 0;
+}
+
+.app-sidebar.collapsed .sub-nav-link {
+  padding-left: 10px; /* Remove indent for collapsed sub-items */
+  justify-content: center;
+}
+
+/* Tooltips are handled by Angular Material, ensure MatTooltipModule is imported in component */

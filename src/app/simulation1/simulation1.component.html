@@ -1,0 +1,276 @@
+<app-header></app-header>
+<div class="credit-simulator-container" role="application" aria-label="Simulateur de crédit">
+  <img src="assets/img/logo.png" alt="CreditExpress TN Logo" class="logo" />
+
+  <!-- Colonne gauche : Avantages -->
+  <div class="fixed-image-column" aria-labelledby="benefits-title">
+    <div class="benefits-section p-4">
+      <h2 id="benefits-title" class="benefits-title">
+        <i class="fas fa-star me-2" aria-hidden="true"></i>
+        Pourquoi choisir notre crédit ?
+      </h2>
+      <ul class="benefits-list list-unstyled" role="list">
+        <li class="benefit-item p-3 mb-3 rounded shadow-sm" role="listitem">
+          <span class="benefit-icon" aria-hidden="true"><i class="fas fa-bolt text-primary"></i></span>
+          <span class="benefit-text">Réponse rapide sous 24h</span>
+        </li>
+        <li class="benefit-item p-3 mb-3 rounded shadow-sm" role="listitem">
+          <span class="benefit-icon" aria-hidden="true"><i class="fas fa-euro-sign text-primary"></i></span>
+          <span class="benefit-text">Taux compétitifs à partir de 2.5%</span>
+        </li>
+        <li class="benefit-item p-3 mb-3 rounded shadow-sm" role="listitem">
+          <span class="benefit-icon" aria-hidden="true"><i class="fas fa-chart-line text-primary"></i></span>
+          <span class="benefit-text">Simulation gratuite et sans engagement</span>
+        </li>
+        <li class="benefit-item p-3 mb-3 rounded shadow-sm" role="listitem">
+          <span class="benefit-icon" aria-hidden="true"><i class="fas fa-user-tie text-primary"></i></span>
+          <span class="benefit-text">Conseiller dédié tout au long du processus</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Colonne droite : Formulaire -->
+  <div class="form-column">
+    <form [formGroup]="simulationForm" class="credit-form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-header-section mb-4">
+        <h1 class="form-main-title">Simulation de crédit</h1>
+        <p class="form-subtitle text-muted">Obtenez une estimation personnalisée en 3 étapes simples</p>
+
+        <!-- Barre de progression -->
+        <div class="progress-container mb-4" role="progressbar" [attr.aria-valuenow]="currentStep"
+             aria-valuemin="1" aria-valuemax="3">
+          <div class="progress" style="height: 8px;">
+            <div class="progress-bar" [style.width]="(currentStep - 1) * 50 + '%'"></div>
+          </div>
+          <div class="d-flex justify-content-between mt-2" role="tablist">
+            <span class="step-indicator"
+                  [class.active]="currentStep >= 1"
+                  [attr.aria-selected]="currentStep === 1 ? 'true' : 'false'"
+                  tabindex="0">1. Montant</span>
+            <span class="step-indicator"
+                  [class.active]="currentStep >= 2"
+                  [attr.aria-selected]="currentStep === 2 ? 'true' : 'false'"
+                  tabindex="0">2. Type</span>
+            <span class="step-indicator"
+                  [class.active]="currentStep >= 3"
+                  [attr.aria-selected]="currentStep === 3 ? 'true' : 'false'"
+                  tabindex="0">3. Documents</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Étape 1 : Montant et durée -->
+      <div class="form-step" *ngIf="currentStep === 1" role="tabpanel">
+        <div class="form-field-group mb-4">
+          <label for="loanAmountSlider" class="form-label">Montant souhaité (TND)</label>
+          <div class="input-with-slider">
+            <input id="loanAmountSlider" type="range" class="form-range" min="1000" max="100000" step="1000"
+                   [(ngModel)]="requestedAmount" [ngModelOptions]="{standalone: true}"
+                   (input)="onAmountChange($event)">
+            <div class="amount-display bg-light p-3 rounded text-center my-3">
+              <span class="fs-4 fw-bold">{{ requestedAmount | number:'1.0-0' }} TND</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field-group mb-4">
+          <label class="form-label">Durée (années)</label>
+          <div class="duration-buttons d-flex flex-wrap gap-2" role="group" aria-label="Choix de la durée">
+            <button type="button" class="btn btn-outline-primary duration-btn"
+                    *ngFor="let duration of durations"
+                    [class.active]="selectedDuration === duration"
+                    (click)="selectDuration(duration)"
+                    [attr.aria-pressed]="selectedDuration === duration ? 'true' : 'false'">
+              {{ duration }} ans
+            </button>
+          </div>
+        </div>
+
+        <div class="form-field-group mb-4">
+          <label for="interestRateInput" class="form-label">Taux d'intérêt annuel (%)</label>
+          <input id="interestRateInput" type="number"
+                 class="form-control"
+                 formControlName="interestRate"
+                 (change)="calculateMonthlyPayment()"
+                 step="0.1" min="1" max="15">
+          <div *ngIf="simulationForm.get('interestRate')?.invalid && simulationForm.get('interestRate')?.touched"
+               class="text-danger mt-2" role="alert">
+            Veuillez indiquer un taux entre 0.1% et 20%.
+          </div>
+        </div>
+
+        <div class="payment-result p-3 rounded border-start border-4 border-success bg-light mb-4" *ngIf="monthlyPayment"
+             role="status">
+          <div class="result-item d-flex justify-content-between mb-2">
+            <span class="result-label">Mensualité estimée :</span>
+            <span class="result-value fw-bold text-success">{{ monthlyPayment | number:'1.2-2' }} TND</span>
+          </div>
+          <div class="result-item d-flex justify-content-between">
+            <span class="result-label">Coût total du crédit :</span>
+            <span class="result-value fw-bold text-success">{{ totalCost | number:'1.2-2' }} TND</span>
+          </div>
+        </div>
+
+        <div class="step-buttons d-flex justify-content-end">
+          <button type="button" class="btn btn-primary" (click)="nextStep()">
+            Suivant <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+            <span class="visually-hidden">Aller à l'étape suivante</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Étape 2 : Type de crédit et revenu -->
+      <div class="form-step" *ngIf="currentStep === 2" role="tabpanel">
+        <div class="form-field-group mb-4">
+          <legend class="form-label">Type de crédit</legend>
+          <div class="credit-type-cards row g-3" role="radiogroup" aria-label="Types de crédit disponibles">
+            <div class="col-md-6 col-12" *ngFor="let type of creditTypes">
+              <div class="credit-type-card p-3 border rounded h-100"
+                   [class.border-primary]="selectedCreditType === type.value"
+                   [class.bg-light]="selectedCreditType === type.value"
+                   (click)="selectCreditType(type.value)"
+                   role="radio"
+                   [attr.aria-checked]="selectedCreditType === type.value ? 'true' : 'false'"
+                   tabindex="0"
+                   (keydown.enter)="selectCreditType(type.value)"
+                   (keydown.space)="selectCreditType(type.value)">
+                <div class="card-icon text-center text-primary mb-3">
+                  <i [class]="type.icon" class="fs-2" aria-hidden="true"></i>
+                </div>
+                <h4 class="card-title text-center">{{ type.name }}</h4>
+                <p class="card-description text-center text-muted small">{{ type.description }}</p>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="simulationForm.get('creditType')?.invalid && simulationForm.get('creditType')?.touched"
+               class="text-danger mt-2" role="alert">
+            Veuillez choisir un type de crédit.
+          </div>
+        </div>
+
+        <div class="form-field-group mb-4">
+          <label for="incomeInput" class="form-label">Revenu mensuel net (TND)</label>
+          <input id="incomeInput" type="number"
+                 class="form-control"
+                 formControlName="salary">
+          <div *ngIf="simulationForm.get('salary')?.invalid && simulationForm.get('salary')?.touched"
+               class="text-danger mt-2" role="alert">
+            Veuillez indiquer un revenu valide (minimum 800 TND).
+          </div>
+        </div>
+
+        <div class="step-buttons d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-primary" (click)="prevStep()">
+            <i class="fas fa-arrow-left me-2" aria-hidden="true"></i>
+            <span class="visually-hidden">Retour à l'étape précédente</span> Retour
+          </button>
+          <button type="button" class="btn btn-primary" (click)="nextStep()">
+            Suivant <i class="fas fa-arrow-right ms-2" aria-hidden="true"></i>
+            <span class="visually-hidden">Aller à l'étape suivante</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Étape 3 : Documents -->
+      <div class="form-step" *ngIf="currentStep === 3" role="tabpanel">
+        <div class="form-field-group mb-4">
+          <label for="identityDocUpload" class="form-label">Pièce d'identité</label>
+          <div class="file-upload-area border-2 border-dashed rounded p-5 text-center cursor-pointer"
+               (click)="documentInput1.click()" role="button" tabindex="0" aria-controls="identityDocUpload">
+            <input #documentInput1 id="identityDocUpload" type="file" class="d-none"
+                   (change)="onFileChange($event, 'identityDoc')" accept=".pdf,.jpg,.jpeg,.png">
+            <div class="upload-icon text-primary mb-3">
+              <i class="far fa-file-alt fa-3x" aria-hidden="true"></i>
+            </div>
+            <h4 class="mb-1">{{ simulationForm.get('identityDoc')?.value?.name || 'Glissez-déposez votre pièce d\'identité' }}</h4>
+            <p class="text-muted small">Formats acceptés: PDF, JPG, PNG</p>
+          </div>
+        </div>
+
+        <div class="form-field-group mb-4">
+  <label class="form-label">Analyse OCR du justificatif de revenu</label>
+
+  <div class="file-upload-area border-2 border-dashed rounded p-5 text-center cursor-pointer"
+       (click)="docInput.click()" role="button" tabindex="0" aria-controls="docUpload">
+    <input #docInput id="docUpload" type="file" class="d-none"
+           (change)="onDocFileChange($event)" accept=".doc,.docx" required>
+    <div class="upload-icon text-primary mb-3">
+      <i class="far fa-file-word fa-3x" aria-hidden="true"></i>
+    </div>
+    <h4 class="mb-1">
+      {{ docFile?.name || "Glissez-déposez votre document Word ou cliquez ici" }}
+    </h4>
+    <p class="text-muted small">Formats acceptés: DOC, DOCX</p>
+  </div>
+
+  <button type="button" class="btn btn-outline-primary mt-3 w-100" [disabled]="!docFile || uploading"
+          (click)="submitOcrDoc()">
+    <span *ngIf="!uploading">Envoyer pour analyse</span>
+    <span *ngIf="uploading"><i class="fa fa-spinner fa-spin"></i> Envoi...</span>
+  </button>
+
+  <div *ngIf="ocrResult" class="alert alert-success mt-4">
+    <h6 class="fw-bold mb-2">Analyse réussie :</h6>
+    <pre class="bg-light rounded p-3">{{ ocrResult | json }}</pre>
+  </div>
+
+  <div *ngIf="ocrError" class="alert alert-danger mt-4">
+    {{ ocrError }}
+  </div>
+</div>
+
+        <div class="step-buttons d-flex justify-content-between">
+          <button type="button" class="btn btn-outline-primary" (click)="prevStep()">
+            <i class="fas fa-arrow-left me-2" aria-hidden="true"></i>
+            <span class="visually-hidden">Retour à l'étape précédente</span> Retour
+          </button>
+          <button type="submit" class="btn btn-success">
+            Envoyer la demande <i class="fas fa-paper-plane ms-2" aria-hidden="true"></i>
+            <span class="visually-hidden">Soumettre la demande de crédit</span>
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modale de confirmation -->
+<div class="modal fade show" [class.d-block]="showResult" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body text-center p-5">
+        <div class="result-icon text-success mb-4" role="img" aria-label="Succès">
+          <i class="fas fa-check-circle fa-5x"></i>
+        </div>
+        <h3 class="modal-title mb-3">Demande envoyée avec succès !</h3>
+        <p class="text-muted mb-4">Nous avons bien reçu votre demande de crédit. Un conseiller vous contactera sous 24h.</p>
+
+        <div class="result-details bg-light p-3 rounded mb-4 text-start" role="region" aria-label="Détails de la demande">
+          <div class="detail-item d-flex justify-content-between mb-2">
+            <span class="detail-label">Montant :</span>
+            <span class="detail-value fw-bold">{{ requestedAmount | number:'1.0-0' }} TND</span>
+          </div>
+          <div class="detail-item d-flex justify-content-between mb-2">
+            <span class="detail-label">Durée :</span>
+            <span class="detail-value fw-bold">{{ selectedDuration }} ans</span>
+          </div>
+          <div class="detail-item d-flex justify-content-between mb-2">
+            <span class="detail-label">Mensualité :</span>
+            <span class="detail-value fw-bold">{{ monthlyPayment | number:'1.2-2' }} TND</span>
+          </div>
+          <div class="detail-item d-flex justify-content-between">
+            <span class="detail-label">Type :</span>
+            <span class="detail-value fw-bold">{{ getCreditTypeName() }}</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary w-100" (click)="resetForm()">
+          <i class="fas fa-redo me-2" aria-hidden="true"></i>
+          <span>Nouvelle simulation</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>
